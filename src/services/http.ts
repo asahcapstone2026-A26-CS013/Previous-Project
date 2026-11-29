@@ -1,5 +1,5 @@
-import axios, { AxiosError } from 'axios'
-import { API_BASE_URL, GATEWAY_KEY, SESSION_STORAGE_KEY } from '../config/api'
+import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios'
+import { API_BASE_URL, SESSION_STORAGE_KEY } from '../config/api'
 
 export class ApiError extends Error {
   status: number
@@ -15,12 +15,11 @@ export const UNAUTHORIZED_EVENT = 'kl:unauthorized'
 export const http = axios.create({
   baseURL: API_BASE_URL,
   timeout: 60000,
-  headers: { Authorization: 'Bearer ' + GATEWAY_KEY },
 })
 
-function attachSession(config: any) {
+function attachSession(config: InternalAxiosRequestConfig) {
   const token = localStorage.getItem(SESSION_STORAGE_KEY)
-  if (token) config.headers['X-Session'] = token
+  if (token) config.headers.set('X-Session', token)
   return config
 }
 
