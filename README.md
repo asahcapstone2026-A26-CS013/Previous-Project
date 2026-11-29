@@ -58,11 +58,11 @@ npm run db:seed
 
 ## Struktur backend
 
-- `server/index.ts`: startup Express, migrasi, seeding opsional, dan shutdown.
-- `server/app.ts`: middleware, health-check, routing, dan respons error API.
-- `server/modules/`: autentikasi dan pengguna, katalog, profil usaha, antrean, pesanan, transaksi/laporan, notifikasi, serta asisten.
-- `server/db/migrations/`: migrasi SQL berversi.
-- `server/db/seed.ts`: data awal.
+- `server/src/index.ts`: startup Express, migrasi, seeding opsional, dan shutdown.
+- `server/src/app.ts`: middleware, health-check, routing, dan respons error API.
+- `server/src/modules/`: modul fitur untuk autentikasi/pengguna, katalog, profil usaha, antrean, pesanan, transaksi/laporan, notifikasi, dan asisten.
+- `server/src/db/`: koneksi PostgreSQL, migrasi SQL, dan data awal.
+- `server/tests/`: pengujian API.
 
 Endpoint health-check tersedia di `GET /health` dan `GET /api/v1/health`. Semua endpoint API lainnya menggunakan prefix `/api/v1`. Sesi dikirim browser melalui header `X-Session`.
 

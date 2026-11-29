@@ -9,7 +9,7 @@ async function resolveMigrationsDir(): Promise<string> {
   const currentDir = path.dirname(fileURLToPath(import.meta.url))
   const candidates = [
     path.join(currentDir, 'migrations'),
-    path.resolve(process.cwd(), 'server', 'db', 'migrations'),
+    path.resolve(process.cwd(), 'server', 'src', 'db', 'migrations'),
   ]
   for (const dir of candidates) {
     try {

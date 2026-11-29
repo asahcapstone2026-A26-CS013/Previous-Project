@@ -2,9 +2,9 @@ import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import type { AddressInfo } from 'node:net'
 import test from 'node:test'
-import { buildApp } from '../app.js'
-import type { ServerConfig } from '../config/env.js'
-import { createPool } from '../db/pool.js'
+import { buildApp } from '../src/app.js'
+import type { ServerConfig } from '../src/config/env.js'
+import { createPool } from '../src/db/pool.js'
 
 test('Express API health, not-found, and malformed JSON responses', async () => {
   const config: ServerConfig = {
