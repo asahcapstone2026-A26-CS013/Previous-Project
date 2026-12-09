@@ -1,0 +1,179 @@
+text,intent
+"brp harga ikan tongkol sekilo hari ini?",produk_harga
+"ikan cakalang msh ada stok ga?",produk_harga
+"daftar ikan yang tersedia apa aja ya?",produk_harga
+"hrg tenggiri per kg skrg berapa",produk_harga
+"kembung ready brp kg di dermaga",produk_harga
+"ikan bawal segar ada?",produk_harga
+"stok ikan layang masih banyak ga",produk_harga
+"harga selar hari ini turun ga",produk_harga
+"ada ikan apa aja yg baru masuk",produk_harga
+"berapaan harga cakalang sekilo",produk_harga
+"ikan tongkol msh sisa brp kilo",produk_harga
+"katalog ikan yg aktif skrg apa saja",produk_harga
+"tenggiri masih tersedia atau habis",produk_harga
+"info harga ikan laut hari ini dong",produk_harga
+"ikan paling murah hari ini jenis apa",produk_harga
+"ready stok ikan segar apa aja kak",produk_harga
+"harga per kg ikan bawal brp",produk_harga
+"layang masih ada stok 10 kg ga",produk_harga
+"cek stok tongkol sm cakalang dong",produk_harga
+"ikan kembung perkilo berapa duit",produk_harga
+"jenis ikan tangkapan kapal hari ini apa",produk_harga
+"apakah ikan selar masih tersedia di katalog",produk_harga
+"hrg ikan tenggiri skrg naik ya",produk_harga
+"stok ikan bawal tinggal berapa kg",produk_harga
+"ikan segar apa yg stoknya paling banyak",produk_harga
+"berapa harga ikan layang per kilogram",produk_harga
+"tongkol 5 kg ada stoknya?",produk_harga
+"mau tanya harga ikan kembung hari ini",produk_harga
+"ada ikan tongkol ukuran segar ga",produk_harga
+"stok cakalang hari ini cukup buat 20 kg?",produk_harga
+"harga ikan di katalog sudah nett?",produk_harga
+"info stok dan harga ikan terbaru",produk_harga
+"selar perkilo berapaan ya sekarang",produk_harga
+"ikan bawal stoknya masih aman ga",produk_harga
+"harga cakalang terbaru berapa per kilo",produk_harga
+"tenggiri 3 kilo harganya jadi berapa",produk_harga
+"stok kembung sama layang masih ada?",produk_harga
+"ikan segar hasil tangkapan apa aja yang dijual",produk_harga
+"kapan kapal bersandar di dermaga?",jadwal_lokasi
+"lokasi dermaga karya lestari di sebelah mana",jadwal_lokasi
+"alamat lengkap tempat ambil ikan dimana ya",jadwal_lokasi
+"kapal pelayaran perdana tiba jam brp",jadwal_lokasi
+"jadwal kapal datang minggu ini kapan",jadwal_lokasi
+"dermaga sibolga buka jam berapa",jadwal_lokasi
+"bisa minta titik maps atau rute ke dermaga",jadwal_lokasi
+"kapal sudah tiba atau masih berlayar?",jadwal_lokasi
+"perkiraan kapal nyampe dermaga kapan",jadwal_lokasi
+"estimasi hasil tangkapan kapal yang lagi berlayar brp ton",jadwal_lokasi
+"dimana lokasi pengambilan ikan kalau pilih ambil di dermaga",jadwal_lokasi
+"apakah hari ini dermaga buka untuk pembeli?",jadwal_lokasi
+"kapal nelayan datangnya pagi atau sore",jadwal_lokasi
+"cek jadwal kedatangan kapal terbaru dong",jadwal_lokasi
+"posisi dermaga deket mana di sibolga",jadwal_lokasi
+"kapal berangkat lagi kapan ya",jadwal_lokasi
+"alamat dermaga karya lestari buat google maps",jadwal_lokasi
+"kapan bongkar muat ikan dimulai",jadwal_lokasi
+"jadwal kapal minggu depan sudah ada?",jadwal_lokasi
+"status kapal sekarang lagi berlayar ya?",jadwal_lokasi
+"kalau ke dermaga patokannya apa",jadwal_lokasi
+"jam berapa biasanya kapal masuk sibolga",jadwal_lokasi
+"info jadwal tiba kapal paling dekat",jadwal_lokasi
+"lokasi toko atau gudang ikannya dimana",jadwal_lokasi
+"kapal baru tiba hari ini atau besok?",jadwal_lokasi
+"rute menuju dermaga km karya lestari",jadwal_lokasi
+"kapan sesi antrean dibuka hari ini",jadwal_lokasi
+"kapal sandar jam berapa di pelabuhan sibolga",jadwal_lokasi
+"titik koordinat dermaga ada di aplikasi?",jadwal_lokasi
+"pelayaran berikutnya berangkat tanggal berapa",jadwal_lokasi
+"lokasi dermaga jauh dari pusat kota sibolga ga",jadwal_lokasi
+"jam operasional dermaga hari minggu buka?",jadwal_lokasi
+"gimana cara ambil nomor antrean?",antrean_pemesanan
+"sesi antrean sekarang lagi buka atau tutup",antrean_pemesanan
+"cara pre order ikan lewat aplikasi gimana",antrean_pemesanan
+"bisa bayar cod kalau diantar ke rumah?",antrean_pemesanan
+"minimal beli ikan berapa kg ya",antrean_pemesanan
+"kalau transfer bank kirim ke rekening mana",antrean_pemesanan
+"cara upload bukti transfer pesanan dimana",antrean_pemesanan
+"saya mau booking ikan tongkol 3 kg",antrean_pemesanan
+"antri di dermaga harus daftar online dulu?",antrean_pemesanan
+"bisa pesan diantar atau harus ambil di dermaga",antrean_pemesanan
+"satu akun bisa ambil dua nomor antrean ga",antrean_pemesanan
+"kenapa saya ga bisa ambil nomor antri lagi",antrean_pemesanan
+"status pesanan saya masih menunggu konfirmasi nih",antrean_pemesanan
+"kalau mau batalkan pesanan gimana caranya",antrean_pemesanan
+"ongkir antar ikan dihitungnya kapan",antrean_pemesanan
+"pembayaran bisa pakai transfer bri ga",antrean_pemesanan
+"tolong jelasin alur pemesanan dari katalog",antrean_pemesanan
+"nomor antrean saya kalau dilewati gimana",antrean_pemesanan
+"apakah bisa pesan untuk besok pagi",antrean_pemesanan
+"cara daftar akun biar bisa order ikan",antrean_pemesanan
+"mau pesan cakalang 2 kg bayar di tempat",antrean_pemesanan
+"gimana cara cek estimasi waktu antrean",antrean_pemesanan
+"pesanan saya sudah dikonfirmasi admin belum",antrean_pemesanan
+"boleh beli setengah kilo aja per jenis ikan?",antrean_pemesanan
+"panduan ambil nomor antrean dong",antrean_pemesanan
+"metode pembayaran apa saja yang diterima",antrean_pemesanan
+"cara checkout ikan di keranjang katalog",antrean_pemesanan
+"saya mau order bawal 2 kg diantar ke alamat rumah",antrean_pemesanan
+"ambil nomor antrean lewat menu apa ya",antrean_pemesanan
+"cara bayar transfer bank untuk pesanan aplikasi",antrean_pemesanan
+"kalau pesan sekarang bisa diambil di dermaga?",antrean_pemesanan
+"syarat pre order ikan di karya lestari apa saja",antrean_pemesanan
+"ikan yang saya terima kemarin kurang segar dan bau",keluhan
+"pesanan saya sudah lama menunggu tapi belum dikonfirmasi admin",keluhan
+"timbangan ikan yang dikirim kemarin kurang dari pesanan",keluhan
+"kecewa banget ikan tongkolnya ada yang busuk",keluhan
+"pelayanan antrean di dermaga lambat sekali hari ini",keluhan
+"admin susah dihubungi padahal saya sudah transfer",keluhan
+"saya protes karena pesanan saya salah jenis ikan",keluhan
+"kualitas ikan kembung yang datang tidak segar lagi",keluhan
+"sudah upload bukti bayar tapi status masih belum lunas",keluhan
+"kapal terlambat datang tanpa ada pengumuman jelas",keluhan
+"saya tidak puas dengan kondisi es dan kemasan ikan",keluhan
+"kemarin pesan 5 kg cakalang yang sampai cuma 4 kg",keluhan
+"nomor antrean saya dilewati padahal saya sudah menunggu di lokasi",keluhan
+"aplikasi error terus saat mau kirim bukti transfer",keluhan
+"komplain nih ikan layangnya banyak yang hancur",keluhan
+"kenapa pesanan saya ditolak padahal stok masih ada",keluhan
+"saya marah karena pengiriman telat berjam jam",keluhan
+"harga yang ditagih beda dengan harga di aplikasi",keluhan
+"tolong sampaikan ke admin ikan saya kurang segar",keluhan
+"kecewa berat sama pengiriman hari ini lambat banget",keluhan
+"ikan yang dikirim bau amis menyengat dan tidak layak",keluhan
+"saya komplain karena jumlah ikan kurang 2 kilo",keluhan
+"pelayanan kasir di dermaga kurang ramah tadi pagi",keluhan
+"pesanan saya nyasar ke alamat orang lain",keluhan
+"bukti transfer sudah benar tapi pesanan malah ditolak",keluhan
+"tolong perbaiki pelayanan antrean yang sering macet",keluhan
+"ikan tenggiri yang saya terima lembek dan rusak",keluhan
+"saya kecewa pesanan dibatalkan sepihak tanpa alasan",keluhan
+"siapa presiden indonesia sekarang?",luar_konteks
+"tolong buatkan kode python untuk sorting array",luar_konteks
+"berapa hasil dari 25 dikali 48 ditambah 10",luar_konteks
+"resep nasi goreng spesial yang enak apa ya",luar_konteks
+"prediksi skor pertandingan bola malam ini dong",luar_konteks
+"film bioskop terbaru yang bagus apa",luar_konteks
+"cara install windows 11 di laptop gimana",luar_konteks
+"jelaskan teori relativitas einstein secara singkat",luar_konteks
+"siapa pemenang piala dunia tahun 2022",luar_konteks
+"tolong buatkan puisi tentang senja di pantai",luar_konteks
+"kurs dollar ke rupiah hari ini berapa",luar_konteks
+"cara merawat tanaman hias monstera biar subur",luar_konteks
+"arti mimpi melihat ular besar apa ya",luar_konteks
+"rekomendasi hp gaming harga 3 jutaan",luar_konteks
+"buatkan query sql untuk join tiga tabel",luar_konteks
+"ibukota negara jepang itu kota mana",luar_konteks
+"lirik lagu pop indonesia yang lagi viral",luar_konteks
+"cara menurunkan berat badan dalam seminggu",luar_konteks
+"apakah besok di jakarta akan turun hujan",luar_konteks
+"ceritakan dongeng sebelum tidur yang lucu",luar_konteks
+"bagaimana cara membuat akun instagram baru",luar_konteks
+"jelaskan perbedaan react dan vue js",luar_konteks
+"siapa penemu lampu pijar pertama kali",luar_konteks
+"harga emas antam hari ini naik atau turun",luar_konteks
+"resep rendang daging sapi padang yang empuk",luar_konteks
+"siapa juara liga inggris musim ini",luar_konteks
+"cara memperbaiki error git merge conflict",luar_konteks
+"berapa jarak dari bumi ke matahari",luar_konteks
+"rekomendasi anime action terbaik tahun ini",luar_konteks
+"resep kue bolu pandan kukus tanpa mixer",luar_konteks
+"bagaimana sejarah berdirinya kerajaan majapahit",luar_konteks
+"harga tiket pesawat jakarta medan hari ini",luar_konteks
+"mau ambil nomor antri buat beli ikan",antrean_pemesanan
+"gimana cara pesan ikan lewat aplikasi",antrean_pemesanan
+"order ikan diantar ke rumah kena ongkir?",antrean_pemesanan
+"cara cek nomor antrean saya di aplikasi",antrean_pemesanan
+"kalau bayar cod waktu barang sampai bisa?",antrean_pemesanan
+"nomor antrean yang sedang dipanggil nomor berapa",antrean_pemesanan
+"bukti transfer pesanan harus diupload dimana",antrean_pemesanan
+"boleh pesan ikan 1 kg aja pakai antar?",antrean_pemesanan
+"ikan cakalang yang saya beli kemarin agak bau",keluhan
+"pengiriman pesanan saya telat dan ikannya tidak segar",keluhan
+"saya kecewa berat karena pesanan salah kirim",keluhan
+"kenapa antrean saya dilewati padahal sudah di dermaga",keluhan
+"timbangan ikan tongkol kurang dari yang saya pesan",keluhan
+"admin lambat merespons padahal bukti transfer sudah dikirim",keluhan
+"kemasan ikan bocor dan esnya sudah cair semua",keluhan
+"kualitas ikan hari ini mengecewakan dan tidak segar",keluhan

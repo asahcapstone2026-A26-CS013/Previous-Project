@@ -1,0 +1,25 @@
+[project]
+name = "km-karya-lestari-ai"
+version = "1.0.0"
+description = "FastAPI microservice for intent classification, RAG, and Gen AI customer assistant (KM. Karya Lestari)"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.34.0",
+  "pydantic-settings>=2.7.0",
+  "httpx>=0.28.0",
+  "scikit-learn>=1.6.0",
+  "joblib>=1.4.2",
+  "numpy>=2.1.0",
+  "faiss-cpu>=1.9.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.25.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
