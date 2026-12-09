@@ -33,13 +33,29 @@ interface ChatRecord {
   at: string
 }
 
+export type RouteName = 'rag' | 'sop' | 'escalate' | 'ood'
+
+const SUPPORTED_MODELS = ['gemini-2.5-flash', 'gemini-2.5-pro', 'deepseek-chat', 'deepseek-reasoner', 'deepseek-flash', 'deepseek-v4-pro']
+const CHAT_RATE_WINDOW_MS = 60_000
+const CHAT_RATE_MAX = 20
+const chatRateBuckets = new Map<string, number[]>()
+
+function enforceChatRateLimit(userId: string): void {
+  const now = Date.now()
+  const recent = (chatRateBuckets.get(userId) || []).filter((ts) => now - ts < CHAT_RATE_WINDOW_MS)
+  if (recent.length >= CHAT_RATE_MAX) {
+    throw new HttpError(429, 'Terlalu banyak pertanyaan dalam satu menit. Tunggu sebentar lalu coba lagi.')
+  }
+  recent.push(now)
+  chatRateBuckets.set(userId, recent)
+}
 const DEFAULT_ASSISTANT: AssistantSettings = {
   name: 'Asisten Lestari',
   avatar: '',
   greeting: 'Halo, saya asisten KM. Karya Lestari. Tanyakan stok, harga, jadwal kapal, antrean, atau cara memesan ikan.',
   instruction: 'Gunakan bahasa Indonesia yang ramah, singkat, dan jelas.',
   apiKey: '',
-  model: 'deepseek-flash',
+  model: 'gemini-2.5-flash',
   thinking: false,
   enabled: true,
 }
@@ -56,11 +72,15 @@ function classifyIntent(message: string): Intent {
   return intentRules.find((rule) => rule.words.some((word) => lower.includes(word)))?.intent ?? 'luar_konteks'
 }
 
+function resolveProviderFromModel(model: string): 'gemini' | 'deepseek' {
+  return model.startsWith('deepseek') ? 'deepseek' : 'gemini'
+}
+
 function maskKey(key: string): string {
   return key ? '••••' + key.slice(-4) : ''
 }
 
-async function loadSettings(pool: Pool): Promise<AssistantSettings> {
+export async function loadAssistantSettings(pool: Pool): Promise<AssistantSettings> {
   const result = await pool.query<{
     name: string
     avatar: string
@@ -125,64 +145,55 @@ async function saveMessage(
   return { id, userId: user.id, username: user.username, role, content, intent, at: toIsoString(result.rows[0].created_at) }
 }
 
-async function buildContext(pool: Pool, catalog: CatalogService, queue: QueueService): Promise<string> {
+async function buildLiveContext(pool: Pool, catalog: CatalogService, queue: QueueService) {
   const [business, fishes, voyages, session] = await Promise.all([
     loadBusiness(pool),
     catalog.listFish(true),
     catalog.listVoyages(true),
     queue.activeSession(),
   ])
-  const lines = [
-    `Usaha: ${business.name}. Alamat dermaga: ${business.address}. Telepon: ${business.phone}.`,
-    'Daftar ikan (harga acuan per kg dan stok tersisa saat ini):',
-    ...(fishes.length
-      ? fishes.map((fish) => `- ${fish.name}: Rp ${fish.price.toLocaleString('id-ID')}/kg, stok ${fish.stock} kg`)
-      : ['- Belum ada data ikan.']),
-    'Jadwal kapal:',
-    ...(voyages.length
-      ? voyages.map((voyage) => `- ${voyage.name}, status ${voyage.status}, perkiraan tiba ${voyage.arrivalAt}, estimasi tangkapan ${voyage.estimatedTons} ton`)
-      : ['- Belum ada jadwal kapal.']),
-    `Antrean: ${session?.status === 'buka' ? 'sesi sedang dibuka' : 'sesi sedang ditutup'}.`,
-    'Cara antre: login, buka menu Antrean, tekan Ambil Nomor saat sesi dibuka. Nomor urut berdasarkan waktu server (first come first served).',
-    'Cara pre-order: buka menu Katalog, pilih jenis ikan dan berat, pilih metode ambil di dermaga atau antar, pilih bayar COD atau transfer. Pesanan melebihi stok ditolak. Admin akan mengonfirmasi atau menolak.',
-  ]
-  return lines.join('\n')
+  return {
+    business: {
+      name: business.name,
+      address: business.address,
+      phone: business.phone,
+    },
+    fishes: fishes.map((fish) => ({ name: fish.name, price: fish.price, stock: fish.stock })),
+    voyages: voyages.map((voyage) => ({
+      name: voyage.name,
+      status: voyage.status,
+      arrival_at: voyage.arrivalAt,
+      estimated_tons: voyage.estimatedTons,
+    })),
+    queue_open: session?.status === 'buka',
+  }
 }
 
-async function callModel(
-  apiUrl: string,
-  settings: AssistantSettings,
-  messages: { role: string; content: string }[],
-): Promise<string> {
-  if (!settings.apiKey) throw new HttpError(503, 'Asisten belum dikonfigurasi. Admin perlu mengisi API key.')
-
+export async function callAiService<T>(
+  aiServiceUrl: string,
+  aiServiceToken: string,
+  path: string,
+  body: unknown,
+): Promise<T> {
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 40000)
+  const timer = setTimeout(() => controller.abort(), 35_000)
   try {
-    const body: Record<string, unknown> = {
-      model: settings.model,
-      messages,
-      stream: false,
-      thinking: { type: settings.thinking ? 'enabled' : 'disabled' },
-    }
-    if (settings.thinking) body.reasoning_effort = 'high'
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+    if (aiServiceToken) headers['X-Internal-Token'] = aiServiceToken
 
-    const response = await fetch(apiUrl, {
+    const response = await fetch(`${aiServiceUrl}${path}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + settings.apiKey },
+      headers,
       body: JSON.stringify(body),
       signal: controller.signal,
     })
-    if (response.status === 401) throw new HttpError(502, 'API key asisten tidak valid. Hubungi admin.')
-    if (response.status === 402 || response.status === 429) throw new HttpError(502, 'Kuota layanan AI sedang habis atau penuh. Coba lagi nanti.')
-    if (!response.ok) throw new HttpError(502, 'Layanan AI sedang bermasalah. Coba lagi nanti.')
 
-    const data = await response.json() as { choices?: { message?: { content?: unknown } }[] }
-    const content = data.choices?.[0]?.message?.content
-    if (typeof content !== 'string' || !content.trim()) {
-      throw new HttpError(502, 'Layanan AI tidak memberikan jawaban. Coba lagi.')
+    const data = (await response.json().catch(() => ({}))) as Record<string, unknown>
+    if (!response.ok) {
+      const msg = typeof data.message === 'string' && data.message ? data.message : 'Layanan AI sedang bermasalah. Coba lagi nanti.'
+      throw new HttpError(response.status >= 400 && response.status < 600 ? response.status : 502, msg)
     }
-    return content.trim()
+    return data as T
   } catch (error) {
     if (error instanceof HttpError) throw error
     if (error instanceof Error && error.name === 'AbortError') {
@@ -194,13 +205,29 @@ async function callModel(
   }
 }
 
+async function escalateComplaintToAdmins(deps: Deps, customerName: string, summary: string): Promise<void> {
+  const staff = await deps.pool.query<{ id: string }>(
+    `SELECT id FROM users WHERE role IN ('admin', 'superadmin') AND disabled = FALSE`,
+  )
+  await Promise.all(
+    staff.rows.map((row) =>
+      deps.notifier.send({
+        userId: row.id,
+        kind: 'pesanan',
+        title: `Keluhan pelanggan: ${customerName}`,
+        message: summary,
+      }),
+    ),
+  )
+}
+
 const settingsSchema = {
   name: text('Nama asisten', { min: 2, max: 40 }),
   avatar: image('Foto asisten'),
   greeting: text('Kalimat pembuka', { min: 3, max: 400 }),
   instruction: text('Gaya bahasa', { max: 500, required: false }),
   apiKey: text('API key', { min: 8, max: 200, required: false }),
-  model: oneOf('Model', ['deepseek-flash', 'deepseek-v4-pro']),
+  model: oneOf('Model', SUPPORTED_MODELS),
   thinking: flag('Mode berpikir'),
   enabled: flag('Status'),
 }
@@ -209,25 +236,26 @@ export function assistantRoutes(
   deps: Deps,
   catalog: CatalogService,
   queue: QueueService,
-  aiApiUrl: string,
+  aiServiceUrl: string,
+  aiServiceToken = '',
 ): Router {
   const router = Router()
   const { pool, guards } = deps
   const manage = guards.permission('asisten')
 
   router.get('/assistant/profile', guards.authenticated(), async (_req, res) => {
-    const settings = await loadSettings(pool)
+    const settings = await loadAssistantSettings(pool)
     res.json({ data: { name: settings.name, avatar: settings.avatar, greeting: settings.greeting, enabled: settings.enabled } })
   })
 
   router.get('/assistant/settings', guards.authenticated(), manage, async (_req, res) => {
-    const { apiKey, ...settings } = await loadSettings(pool)
-    res.json({ data: { ...settings, hasKey: Boolean(apiKey), keyHint: maskKey(apiKey) } })
+    const { apiKey, ...settings } = await loadAssistantSettings(pool)
+    res.json({ data: { ...settings, provider: resolveProviderFromModel(settings.model), hasKey: Boolean(apiKey), keyHint: maskKey(apiKey) } })
   })
 
   router.put('/assistant/settings', guards.authenticated(), manage, async (req, res) => {
     const input = validate(req.body, settingsSchema, true)
-    const current = await loadSettings(pool)
+    const current = await loadAssistantSettings(pool)
     const apiKey = input.apiKey || current.apiKey
     const next = { ...current, ...input, apiKey }
     await pool.query(
@@ -253,29 +281,52 @@ export function assistantRoutes(
     if (!/[\p{L}\p{N}]/u.test(input.message)) throw badRequest('Tulis pertanyaan dengan huruf atau angka.')
 
     const user = requireUser(req)
-    const settings = await loadSettings(pool)
+    enforceChatRateLimit(user.id)
+    const settings = await loadAssistantSettings(pool)
     if (!settings.enabled) throw new HttpError(503, 'Asisten sedang dinonaktifkan.')
-    const intent = classifyIntent(input.message)
-    const context = await buildContext(pool, catalog, queue)
-    const past = (await loadHistory(pool, user.id)).slice(-8)
-    const system = [
-      `Kamu adalah ${settings.name}, asisten pelanggan resmi usaha ikan segar KM. Karya Lestari di Sibolga.`,
-      settings.instruction,
-      'Jawab hanya berdasarkan DATA USAHA di bawah. Jangan mengarang harga, stok, jadwal, atau informasi lain. Jika informasi tidak ada, katakan tidak tahu dan arahkan pelanggan menghubungi admin lewat nomor telepon usaha.',
-      'Jika pertanyaan tidak berkaitan dengan usaha ikan segar ini, tolak dengan sopan dalam satu atau dua kalimat dan tawarkan bantuan seputar ikan, antrean, jadwal, atau pemesanan.',
-      'Jika pelanggan menyampaikan keluhan, minta maaf dengan tulus, ringkas masalahnya, dan sampaikan bahwa keluhan diteruskan ke admin.',
-      `Intent terdeteksi: ${intent}.`,
-      `DATA USAHA:\n${context}`,
-    ].join('\n\n')
-    const messages = [
-      { role: 'system', content: system },
-      ...past.map((item) => ({ role: item.role, content: item.content })),
-      { role: 'user', content: input.message },
-    ]
-    const replyText = await callModel(aiApiUrl, settings, messages)
-    await saveMessage(pool, user, 'user', input.message, intent)
-    const reply = await saveMessage(pool, user, 'assistant', replyText, intent)
-    res.json({ data: { reply, intent } })
+
+    const [liveContext, past] = await Promise.all([
+      buildLiveContext(pool, catalog, queue),
+      loadHistory(pool, user.id),
+    ])
+
+    const aiResponse = await callAiService<{
+      reply: string
+      intent: Intent
+      confidence: number
+      route: RouteName
+      citations: { source: string; section: string; score: number }[]
+      escalate_to_admin: boolean
+      complaint_summary: string | null
+    }>(aiServiceUrl, aiServiceToken, '/api/v1/chat', {
+      message: input.message,
+      history: past.slice(-8).map((item) => ({ role: item.role, content: item.content })),
+      live_context: liveContext,
+      settings: {
+        name: settings.name,
+        instruction: settings.instruction,
+        provider: settings.model.startsWith('deepseek') ? 'deepseek' : 'gemini',
+        model: settings.model,
+        api_key: settings.apiKey,
+        thinking: settings.thinking,
+      },
+    })
+
+    if (aiResponse.escalate_to_admin) {
+      await escalateComplaintToAdmins(deps, user.username, aiResponse.complaint_summary || input.message)
+    }
+
+    await saveMessage(pool, user, 'user', input.message, aiResponse.intent)
+    const reply = await saveMessage(pool, user, 'assistant', aiResponse.reply, aiResponse.intent)
+    res.json({
+      data: {
+        reply,
+        intent: aiResponse.intent,
+        route: aiResponse.route,
+        citations: aiResponse.citations || [],
+        escalateToAdmin: Boolean(aiResponse.escalate_to_admin),
+      },
+    })
   })
 
   router.get('/assistant/history', guards.authenticated(), async (req, res) => {

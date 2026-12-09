@@ -44,13 +44,13 @@ export function buildApp(pool: Pool, config: ServerConfig) {
   api.get('/health', (_req, res) => res.json({ status: 'ok' }))
   api.use(authRoutes(deps))
   api.use(userRoutes(deps))
-  api.use(notificationRoutes(deps, notifier))
+  api.use(notificationRoutes(deps, notifier, catalog, config.aiServiceUrl, config.aiServiceToken))
   api.use(catalogRoutes(deps, catalog))
   api.use(businessRoutes(deps))
   api.use(queueRoutes(deps, queue))
   api.use(salesRoutes(deps, sales))
   api.use(orderRoutes(deps, orders))
-  api.use(assistantRoutes(deps, catalog, queue, config.aiApiUrl))
+  api.use(assistantRoutes(deps, catalog, queue, config.aiServiceUrl, config.aiServiceToken))
   app.use('/api/v1', api)
 
   app.use((_req, res) => {

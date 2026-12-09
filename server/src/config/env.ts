@@ -6,6 +6,8 @@ export interface ServerConfig {
   corsOrigin: string
   autoSeed: boolean
   aiApiUrl: string
+  aiServiceUrl: string
+  aiServiceToken: string
   db: PoolConfig
 }
 
@@ -38,6 +40,8 @@ export function loadConfig(overrides: Partial<ServerConfig> = {}): ServerConfig 
     corsOrigin: process.env.CORS_ORIGIN || '*',
     autoSeed: process.env.AUTO_SEED !== 'false',
     aiApiUrl: process.env.AI_API_URL || 'https://api.deepseek.com/chat/completions',
+    aiServiceUrl: (process.env.AI_SERVICE_URL || 'http://localhost:8000').replace(/\/+$/, ''),
+    aiServiceToken: process.env.AI_SERVICE_TOKEN || '',
     db,
     ...overrides,
   }

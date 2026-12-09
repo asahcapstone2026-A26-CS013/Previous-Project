@@ -1,12 +1,14 @@
 import { Router } from 'express'
 import type { Pool } from 'pg'
 import type { Deps, NotificationInput, NotificationSender } from '../core/deps.js'
-import { notFound } from '../core/errors.js'
+import { badRequest, notFound } from '../core/errors.js'
 import { requireUser } from '../core/guards.js'
 import { newId } from '../core/security.js'
-import { text, validate } from '../core/validation.js'
+import { number, text, validate } from '../core/validation.js'
 import { toIsoString } from '../db/pool.js'
 import type { Queryable } from '../db/pool.js'
+import { callAiService, loadAssistantSettings } from './assistant.js'
+import type { CatalogService } from './catalog.js'
 
 export interface NotificationRecord {
   id: string
@@ -104,7 +106,21 @@ const announcementSchema = {
   message: text('Isi pengumuman', { min: 3, max: 1000 }),
 }
 
-export function notificationRoutes(deps: Deps, notifier: Notifier): Router {
+const draftSchema = {
+  voyageName: text('Nama pelayaran', { min: 2, max: 80, required: false }),
+  status: text('Status kapal', { min: 2, max: 20, required: false }),
+  arrivalAt: text('Perkiraan tiba', { min: 4, max: 40, required: false }),
+  estimatedTons: number('Estimasi tangkapan', { min: 0, max: 1000, required: false }),
+  note: text('Catatan', { max: 300, required: false }),
+}
+
+export function notificationRoutes(
+  deps: Deps,
+  notifier: Notifier,
+  catalog?: CatalogService,
+  aiServiceUrl = 'http://localhost:8000',
+  aiServiceToken = '',
+): Router {
   const router = Router()
   const { users, guards } = deps
 
@@ -138,6 +154,39 @@ export function notificationRoutes(deps: Deps, notifier: Notifier): Router {
       message: input.message,
     })
     res.status(201).json({ data: record })
+  })
+
+  router.post('/announcements/draft', guards.authenticated(), guards.permission('pengumuman'), async function (req, res) {
+    const input = validate(req.body || {}, draftSchema, true)
+    const activeVoyages = catalog ? await catalog.listVoyages(true) : []
+    const fallback = activeVoyages[0]
+
+    const voyageName = input.voyageName || fallback?.name
+    const status = input.status || fallback?.status
+    const arrivalAt = input.arrivalAt || fallback?.arrivalAt
+    if (!voyageName || !status || !arrivalAt) {
+      throw badRequest('Belum ada data pelayaran aktif untuk dibuatkan draf pengumuman.')
+    }
+
+    const settings = await loadAssistantSettings(deps.pool)
+    const draft = await callAiService<{ title: string; message: string }>(
+      aiServiceUrl,
+      aiServiceToken,
+      '/api/v1/announcements/draft',
+      {
+        voyage_name: voyageName,
+        status,
+        arrival_at: arrivalAt,
+        estimated_tons: input.estimatedTons ?? fallback?.estimatedTons ?? 0,
+        note: input.note ?? fallback?.note ?? '',
+        settings: {
+          provider: settings.model.startsWith('deepseek') ? 'deepseek' : 'gemini',
+          model: settings.model,
+          api_key: settings.apiKey,
+        },
+      },
+    )
+    res.json({ data: draft })
   })
 
   router.patch('/announcements/:id', guards.authenticated(), guards.permission('pengumuman'), async function (req, res) {
