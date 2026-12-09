@@ -21,14 +21,35 @@ const INTENT_LABEL: Record<string, string> = {
   luar_konteks: 'Di luar konteks',
 }
 
+const PROVIDER_MODELS: Record<'gemini' | 'deepseek', { value: string; label: string }[]> = {
+  gemini: [
+    { value: 'gemini-2.5-flash', label: 'gemini-2.5-flash (Cepat & hemat)' },
+    { value: 'gemini-2.5-pro', label: 'gemini-2.5-pro (Penalaran mendalam)' },
+  ],
+  deepseek: [
+    { value: 'deepseek-chat', label: 'deepseek-chat (Cepat & hemat)' },
+    { value: 'deepseek-reasoner', label: 'deepseek-reasoner (Penalaran mendalam)' },
+  ],
+}
+
+function normalizeModelForUI(model: string): { provider: 'gemini' | 'deepseek'; model: string } {
+  if (model.startsWith('deepseek')) {
+    const mapped = model === 'deepseek-flash' ? 'deepseek-chat' : model === 'deepseek-v4-pro' ? 'deepseek-reasoner' : model
+    return { provider: 'deepseek', model: mapped }
+  }
+  return { provider: 'gemini', model: model || 'gemini-2.5-flash' }
+}
+
 function SettingsForm(props: { settings: AssistantSettings; onSaved: () => Promise<void> }) {
   const source = props.settings
+  const initial = normalizeModelForUI(source.model)
   const { busy, run } = useAction()
   const [name, setName] = useState(source.name)
   const [avatar, setAvatar] = useState(source.avatar)
   const [greeting, setGreeting] = useState(source.greeting)
   const [instruction, setInstruction] = useState(source.instruction)
-  const [model, setModel] = useState(source.model)
+  const [provider, setProvider] = useState<'gemini' | 'deepseek'>(source.provider || initial.provider)
+  const [model, setModel] = useState(initial.model)
   const [thinking, setThinking] = useState(source.thinking)
   const [enabled, setEnabled] = useState(source.enabled)
   const [apiKey, setApiKey] = useState('')
@@ -62,6 +83,12 @@ function SettingsForm(props: { settings: AssistantSettings; onSaved: () => Promi
     }
   }
 
+  function changeProvider(event: React.ChangeEvent<HTMLSelectElement>) {
+    const nextProvider = event.target.value === 'deepseek' ? 'deepseek' : 'gemini'
+    setProvider(nextProvider)
+    setModel(PROVIDER_MODELS[nextProvider][0].value)
+  }
+
   function openRemove() {
     setRemoveOpen(true)
   }
@@ -92,18 +119,29 @@ function SettingsForm(props: { settings: AssistantSettings; onSaved: () => Promi
           <Badge tone={source.hasKey ? 'success' : 'danger'}>{source.hasKey ? 'Key ' + source.keyHint : 'Key belum diisi'}</Badge>
         </div>
         <Field label="API key baru">
-          <TextInput type="password" value={apiKey} onChange={bind(setApiKey)} placeholder="Tempel API key untuk mengganti" autoComplete="off" />
+          <TextInput type="password" value={apiKey} onChange={bind(setApiKey)} placeholder={provider === 'gemini' ? 'Tempel Gemini API key (AIza...)' : 'Tempel DeepSeek API key (sk-...)'} autoComplete="off" />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Model">
-            <SelectInput value={model} onChange={bind(setModel)}>
-              <option value="deepseek-flash">deepseek-flash</option>
-              <option value="deepseek-v4-pro">deepseek-v4-pro</option>
+          <Field label="Provider AI">
+            <SelectInput value={provider} onChange={changeProvider}>
+              <option value="gemini">Google Gemini</option>
+              <option value="deepseek">DeepSeek</option>
             </SelectInput>
           </Field>
-          <div className="self-end">
-            <Toggle label="Mode berpikir" checked={thinking} onChange={setThinking} />
-          </div>
+          <Field label="Model">
+            <SelectInput value={model} onChange={bind(setModel)}>
+              {PROVIDER_MODELS[provider].map(function (item) {
+                return (
+                  <option key={item.value} value={item.value}>
+                    {item.label}
+                  </option>
+                )
+              })}
+            </SelectInput>
+          </Field>
+        </div>
+        <div>
+          <Toggle label="Mode berpikir" checked={thinking} onChange={setThinking} />
         </div>
         {source.hasKey ? (
           <Button size="sm" variant="danger" icon={<KeyRound className="size-4" />} onClick={openRemove}>

@@ -221,6 +221,15 @@ export const notificationService = {
   publish(input: { title: string; message: string }): Promise<Announcement> {
     return sendData<Announcement>('post', '/announcements', input)
   },
+  draftAnnouncement(input?: {
+    voyageName?: string
+    status?: string
+    arrivalAt?: string
+    estimatedTons?: number
+    note?: string
+  }): Promise<{ title: string; message: string }> {
+    return sendData<{ title: string; message: string }>('post', '/announcements/draft', input || {})
+  },
   update(id: string, input: { title: string; message: string }): Promise<Announcement> {
     return sendData<Announcement>('patch', '/announcements/' + id, input)
   },
