@@ -1,0 +1,28 @@
+id,text,intent,split
+MSG0029,motor bisa masuk sampai dermaga,jadwal_lokasi,train
+MSG0157,kembalian saya kurang tadi,keluhan,train
+MSG0166,ada tempat parkir mobil pick up di dermaga,jadwal_lokasi,train
+MSG0192,kapal masih di laut ya,jadwal_lokasi,train
+MSG0240,sistem antreannya tidak adil,keluhan,train
+MSG0250,yang paling murah ikan apa ya,produk_harga,train
+MSG0328,ikan apa aja yang tersedia minggu ini?,produk_harga,train
+MSG0335,kapal berikutnya masuk tanggal berapa?,jadwal_lokasi,train
+MSG0373,stok di aplikasi ada tapi di dermaga katanya habis!,keluhan,train
+MSG0391,jam operasional kantor nya kapan!,jadwal_lokasi,train
+MSG0398,"saya dirugikan, pesanan dobel tercatat!",keluhan,test
+MSG0406,kembung ukuran besar harganya beda tidak?,produk_harga,train
+MSG0433,ukuran tongkol nya besar besar atau kecil,produk_harga,test
+MSG0438,harganya ikut harga acuan kkp ya?!,produk_harga,train
+MSG0442,bisa datang malam hari,jadwal_lokasi,test
+MSG0456,pesanan diambil paling lambat kapan,antrean_pemesanan,train
+MSG0530,kapal berikutnya masuk tanggal berapa!,jadwal_lokasi,train
+MSG0531,bisa cod di dermaga?,antrean_pemesanan,train
+MSG0555,ramalan zodiak hari ini?,luar_konteks,train
+MSG0614,hari senin libur tidak,jadwal_lokasi,test
+MSG0623,kalau sesi antrean ditutup masih bs daftar?,antrean_pemesanan,train
+MSG0627,harga beras skrg brapa?,luar_konteks,train
+MSG0630,antrean saya diserobot orang lain!,keluhan,test
+MSG0671,bayarnya bisa transfer?!,antrean_pemesanan,train
+MSG0701,stok bawal masih ada,produk_harga,test
+MSG0729,jual ayam potong juga,luar_konteks,train
+MSG0733,jual ayam potong juga?,luar_konteks,train

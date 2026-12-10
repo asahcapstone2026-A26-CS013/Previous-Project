@@ -1,0 +1,416 @@
+id,text,intent,template_id,noise,source,split
+MSG0001,tidak bisa login dari tadi,keluhan,kel_16,none,dummy,train
+MSG0002,bisa ubah berat pesanan dari setengah kwintal jadi 50 kg?,antrean_pemesanan,ant_27,none,dummy,train
+MSG0003,tenggiri masuk lagi tidak sekarang !,produk_harga,pro_34,none,dummy,train
+MSG0004,motor bisa masuk sampai dermaga?,jadwal_lokasi,jad_30,none,dummy,train
+MSG0005,kapal masih di laut ya?,jadwal_lokasi,jad_21,none,dummy,train
+MSG0007,cara pre order tongkol gimana,antrean_pemesanan,ant_05,none,dummy,train
+MSG0008,lokasi km karya lestari di google maps namanya apa,jadwal_lokasi,jad_26,none,dummy,train
+MSG0009,kembung masih sisa brapa kg?,produk_harga,pro_06,slang,dummy,train
+MSG0011,ada tongkol tidak?,produk_harga,pro_05,none,dummy,train
+MSG0012,bs titip ambil nomor utk teman?,antrean_pemesanan,ant_16,slang,dummy,train
+MSG0013,jadwal pelayaran bulan depan suah ada,jadwal_lokasi,jad_29,typo,dummy,train
+MSG0014,sore ini ada kapal masuk?,jadwal_lokasi,jad_11,none,dummy,train
+MSG0015,alamat dermaganya di mana?,jadwal_lokasi,jad_04,none,dummy,train
+MSG0016,rute ke dermaga dari pasar sibolga bagaimana,jadwal_lokasi,jad_16,none,dummy,train
+MSG0017,"halo, daftar akun nya lewat mana",antrean_pemesanan,ant_19,none,dummy,train
+MSG0018,knp pesanan gue ditolak tanpa alasan,keluhan,kel_11,slang,dummy,train
+MSG0019,pelayanannya lambat banget skrg,keluhan,kel_20,slang,dummy,train
+MSG0021,kemung yang saya terima kemarin sudah tidak segar,keluhan,kel_01,typo,dummy,train
+MSG0022,satu akun bisa ambil berapa nomor,antrean_pemesanan,ant_24,none,dummy,train
+MSG0023,nomor saya dilewati padahal saya ada di lokasi,keluhan,kel_10,none,dummy,train
+MSG0025,ada cumi atau udang tidak?,produk_harga,pro_28,none,dummy,train
+MSG0026,layang dijual per ekor atau per kilo?,produk_harga,pro_26,none,dummy,train
+MSG0028,menurutmu pemilu bakal naik?,luar_konteks,lua_21,none,dummy,train
+MSG0030,ceritakan lelucon dong,luar_konteks,lua_13,none,dummy,train
+MSG0031,sudah bayar lunas tapi tercatat belum bayar,keluhan,kel_33,none,dummy,train
+MSG0032,siapa presiden indonesia skrg,luar_konteks,lua_03,slang,dummy,train
+MSG0033,berapa orang lagi di depan saya,antrean_pemesanan,ant_12,none,dummy,train
+MSG0034,notifikasi tidak pernah masuk ke saya,keluhan,kel_21,none,dummy,train
+MSG0036,harga di dermaga beda dengan yang di aplikasi,keluhan,kel_15,none,dummy,train
+MSG0037,layang ukuran besar harganya beda tidak?,produk_harga,pro_23,none,dummy,train
+MSG0038,maksimal pre order berapa kg,antrean_pemesanan,ant_31,none,dummy,train
+MSG0039,jual ayam potong juga?!,luar_konteks,lua_28,none,dummy,train
+MSG0040,pesan dulu ambil besok bisa?,antrean_pemesanan,ant_18,none,dummy,train
+MSG0041,"tolong diperbaiki, halaman pesanan tidak bisa dibuka",keluhan,kel_25,none,dummy,train
+MSG0042,bang kapal jadi berangkat besok?,jadwal_lokasi,jad_27,none,dummy,train
+MSG0043,bukti transfer diunggah di mana,antrean_pemesanan,ant_15,none,dummy,train
+MSG0045,cara pre order layang gimana,antrean_pemesanan,ant_05,none,dummy,train
+MSG0046,jam operasional kantor nya kapan,jadwal_lokasi,jad_24,none,dummy,train
+MSG0047,min kapal jadi berangkat pagi ini?,jadwal_lokasi,jad_27,none,dummy,train
+MSG0048,ajarin bahasa batak dong,luar_konteks,lua_37,none,dummy,train
+MSG0049,bs ubah berat pesanan dari 50 kg jadi 10 kg?,antrean_pemesanan,ant_27,slang,dummy,train
+MSG0050,mau tambah pesanan tenggiri 20 kilo lagi bisa?,antrean_pemesanan,ant_20,none,dummy,train
+MSG0051,buatkan cption instagram untuk warung saya,luar_konteks,lua_25,typo,dummy,train
+MSG0052,"halo, kapal jadi berangkat pagi ini?",jadwal_lokasi,jad_27,none,dummy,train
+MSG0054,maksmal pre order berapa kg,antrean_pemesanan,ant_31,typo,dummy,train
+MSG0055,bs titip ambil nomor buat teman?,antrean_pemesanan,ant_16,slang,dummy,train
+MSG0056,menurutmu harga hp baru bakal naik ?,luar_konteks,lua_21,typo,dummy,train
+MSG0057,"halo, sebulan kapal masuk berpa kali",jadwal_lokasi,jad_15,typo,dummy,train
+MSG0058,bisa ubah berat pesanan dari 2 kg jadi 5 kg?,antrean_pemesanan,ant_27,none,dummy,train
+MSG0059,tenggiri ukuran besar harganya beda gak?,produk_harga,pro_23,slang,dummy,train
+MSG0061,"es nya kurang, ikan sampai rumah sudah lembek",keluhan,kel_26,none,dummy,train
+MSG0063,cara pre order bawal gimana,antrean_pemesanan,ant_05,none,dummy,train
+MSG0064,harga di dermaga beda dengan yg di aplikasi,keluhan,kel_15,slang,dummy,train
+MSG0066,harga grosir kembung berapa,produk_harga,pro_29,none,dummy,train
+MSG0067,dermaganya dekat pelabuhan lama atau yang baru,jadwal_lokasi,jad_17,none,dummy,train
+MSG0072,sy mau beli cakalang tp gak bs datang,antrean_pemesanan,ant_29,slang,dummy,train
+MSG0073,"kecewa, selar nya banyak yg rusak!",keluhan,kel_08,slang,dummy,train
+MSG0075,bisa ubah berat pesanan dari setengah kwintal jadi 5 kg?,antrean_pemesanan,ant_27,none,dummy,train
+MSG0076,apa itu machie learning,luar_konteks,lua_33,typo,dummy,train
+MSG0077,yg paling murah ikan apa ya,produk_harga,pro_07,slang,dummy,train
+MSG0079,pengumuman jadwal dilihat di mana,jadwal_lokasi,jad_32,none,dummy,train
+MSG0080,sistem antreannya tidak adil!,keluhan,kel_23,none,dummy,train
+MSG0082,rekomendasi tempat wisata di sibolga,luar_konteks,lua_09,none,dummy,train
+MSG0083,kira kira hari rabu sudah sandar belum,jadwal_lokasi,jad_28,none,dummy,train
+MSG0084,apa itu machine learning,luar_konteks,lua_33,none,dummy,train
+MSG0085,ada tenggiri ga?,produk_harga,pro_05,slang,dummy,train
+MSG0086,perkiraan sampai dermaga jam berapa,jadwal_lokasi,jad_22,none,dummy,train
+MSG0088,min daftar akun nya lewat mana,antrean_pemesanan,ant_19,none,dummy,train
+MSG0089,ada layang tidak?,produk_harga,pro_05,none,dummy,train
+MSG0090,knp pesanan saya ditolak tanpa alasan,keluhan,kel_11,slang,dummy,train
+MSG0091,ambil nomor harus di lokasi atau bisa dari rumah,antrean_pemesanan,ant_28,none,dummy,train
+MSG0092,cara daftar bpjs gimana,luar_konteks,lua_17,none,dummy,train
+MSG0094,kembung sama bawal lebih maal yang mana,produk_harga,pro_08,typo,dummy,train
+MSG0095,harganya ikut harga acuan kkp ya?,produk_harga,pro_17,none,dummy,train
+MSG0096,kapal sandar minggu ini tidak?,jadwal_lokasi,jad_02,none,dummy,train
+MSG0097,tolong buatkan puisi tentang laut,luar_konteks,lua_02,none,dummy,train
+MSG0098,pesanan diambil paling lambat kapan !,antrean_pemesanan,ant_30,none,dummy,train
+MSG0100,saya lagi sedih nih,luar_konteks,lua_14,none,dummy,train
+MSG0102,kurs harga bbm hari ini,luar_konteks,lua_38,none,dummy,train
+MSG0103,stok di aplikasi ada tapi di dermaga katanya habis,keluhan,kel_18,none,dummy,train
+MSG0104,"permisi, daftar akun nya lewat mana",antrean_pemesanan,ant_19,none,dummy,train
+MSG0105,ikan apa aja yang tersedia minggu ini,produk_harga,pro_04,typo,dummy,train
+MSG0106,tlg buatkan puisi tentang laut,luar_konteks,lua_02,slang,dummy,train
+MSG0107,kapal tiba kapan ya?,jadwal_lokasi,jad_01,none,dummy,train
+MSG0108,bayarnya bisa transfer?,antrean_pemesanan,ant_07,none,dummy,train
+MSG0109,resep ikan bakar yg enak apa?,luar_konteks,lua_05,slang,dummy,train
+MSG0111,bang kapal jadi berangkat hari ini?,jadwal_lokasi,jad_27,none,dummy,train
+MSG0112,notifikasi tdk pernah masuk ke gue,keluhan,kel_21,slang,dummy,train
+MSG0113,kembalian saya kurang tadi?,keluhan,kel_31,none,dummy,train
+MSG0116,mau tambah pesanan tongkol setengah kwintal lagi bisa?!,antrean_pemesanan,ant_20,none,dummy,train
+MSG0118,buatkan caption instagram buat warung aku,luar_konteks,lua_25,slang,dummy,train
+MSG0120,cara pre order cakalang gimana,antrean_pemesanan,ant_05,none,dummy,train
+MSG0122,"es nya kurang, ikan sampai rumah sdh lembek",keluhan,kel_26,slang,dummy,train
+MSG0123,sudah nunggu dua jam blm dipanggil juga,keluhan,kel_14,slang,dummy,train
+MSG0124,"permisi, admin lama sekali balasnya",keluhan,kel_04,none,dummy,train
+MSG0125,ada potongan kalau ambil banyak?,produk_harga,pro_14,none,dummy,train
+MSG0126,sebulan kapal masuk berapa kali,jadwal_lokasi,jad_15,none,dummy,train
+MSG0127,min jenis ikan nya apa saja ya!,produk_harga,pro_15,none,dummy,train
+MSG0128,nomor telepon rumah sakit sibolga berapa,luar_konteks,lua_30,none,dummy,train
+MSG0130,ada harga hp baru tidak di sini,luar_konteks,lua_16,none,dummy,train
+MSG0134,bawal 20 kilo yg saya ambil banyak yg hancur,keluhan,kel_22,slang,dummy,train
+MSG0135,layang sudah habis belum,produk_harga,pro_16,none,dummy,train
+MSG0137,kalau nomor saya terlewat bagaimana,antrean_pemesanan,ant_17,none,dummy,train
+MSG0141,"permisi, sebulan kapal masuk berapa kali",jadwal_lokasi,jad_15,none,dummy,train
+MSG0143,saya mau beli tenggiri tp tdk bisa datang,antrean_pemesanan,ant_29,slang,dummy,train
+MSG0144,min tlg bookingkan selar 5 kg!,antrean_pemesanan,ant_32,slang,dummy,train
+MSG0146,kenapa pesanan saya ditolak tanpa alaan,keluhan,kel_11,typo,dummy,train
+MSG0149,bisa kirim titik maps nya?,jadwal_lokasi,jad_06,none,dummy,train
+MSG0150,ajarn bahasa batak dong,luar_konteks,lua_37,typo,dummy,train
+MSG0151,bawal dijual per ekor atau per kilo?,produk_harga,pro_26,none,dummy,train
+MSG0152,ready cakalang sore ini?,produk_harga,pro_18,none,dummy,train
+MSG0153,uang saya belum dikembalikan,keluhan,kel_19,none,dummy,train
+MSG0154,mau tambah pesanan tenggiri 10 kg lagi bisa?,antrean_pemesanan,ant_20,none,dummy,train
+MSG0155,wifi di sini passwordnya apa,luar_konteks,lua_35,none,dummy,train
+MSG0156,"permisi, ada tenggiri ga?",produk_harga,pro_05,slang,dummy,train
+MSG0158,tenggiri ukuran besar harganya beda tidak?,produk_harga,pro_23,none,dummy,train
+MSG0159,selar ukuran besar harganya beda ga?,produk_harga,pro_23,slang,dummy,train
+MSG0160,ada tempat parkir mobil pick up di dermaga?,jadwal_lokasi,jad_13,none,dummy,train
+MSG0161,ada jadwal kereta tidak di sini,luar_konteks,lua_16,none,dummy,train
+MSG0162,kira kira hari minggu udh sandar blm,jadwal_lokasi,jad_28,slang,dummy,train
+MSG0165,cakalang masuk lagi gak sekarang,produk_harga,pro_34,slang,dummy,train
+MSG0167,yang paling murah ikan apa ya?,produk_harga,pro_07,none,dummy,train
+MSG0170,jadwal pelayaran bulan depan sudah ada?,jadwal_lokasi,jad_29,none,dummy,train
+MSG0171,ramalan zodiak hari ini,luar_konteks,lua_31,none,dummy,train
+MSG0173,harga grosir laang berapa,produk_harga,pro_29,typo,dummy,train
+MSG0174,satu akun bisa ambil brp nomor,antrean_pemesanan,ant_24,slang,dummy,train
+MSG0175,status pesanan saya apa ya,antrean_pemesanan,ant_21,none,dummy,train
+MSG0176,tongkol masuk lagi gak minggu ini,produk_harga,pro_34,slang,dummy,train
+MSG0178,bang lokasi penjualanya di sebelah mana ya,jadwal_lokasi,jad_05,typo,dummy,train
+MSG0180,ikan apa aja yang tersedia sekarang?,produk_harga,pro_04,none,dummy,train
+MSG0183,kok nomor antrean saya hilang,keluhan,kel_28,none,dummy,train
+MSG0185,"halo, kapal tiba kapan ya?",jadwal_lokasi,jad_01,none,dummy,train
+MSG0187,saya sudah datang jauh jauh tapi kapal batal tanpa kabar,keluhan,kel_27,none,dummy,train
+MSG0189,udh nunggu dua jam blm dipanggil juga,keluhan,kel_14,slang,dummy,train
+MSG0190,sudah nunggu dua jam belum dipanggil juga,keluhan,kel_14,none,dummy,train
+MSG0191,kamu dibuat pakai apa,luar_konteks,lua_19,none,dummy,train
+MSG0194,"kecewa, kembung nya banyak yang rusak",keluhan,kel_08,none,dummy,train
+MSG0195,kenapa langit warnanya biru!,luar_konteks,lua_36,none,dummy,train
+MSG0196,"permisi, kapal tiba kapan ya",jadwal_lokasi,jad_01,typo,dummy,train
+MSG0197,saya antrean nomor brapa sekarang,antrean_pemesanan,ant_02,slang,dummy,train
+MSG0198,mengecewakan sekali pelayanan hari ini,keluhan,kel_30,none,dummy,train
+MSG0201,mengecewakan sekai pelayanan hari ini,keluhan,kel_30,typo,dummy,train
+MSG0202,"permisi, admin lama banget balasnya",keluhan,kel_04,slang,dummy,train
+MSG0204,selar nya kondisinya bagus tidak skrg,produk_harga,pro_11,slang,dummy,train
+MSG0205,paling banyak stoknya apa sore ini,produk_harga,pro_22,none,dummy,train
+MSG0209,pagi ini ada kapal masuk?,jadwal_lokasi,jad_11,none,dummy,train
+MSG0210,kapal datang hari rabu jam berapa,jadwal_lokasi,jad_07,none,dummy,train
+MSG0211,resep ikan bakar yang enak apa,luar_konteks,lua_05,none,dummy,train
+MSG0212,kembung sama tenggiri lebih mahal yang mana,produk_harga,pro_08,typo,dummy,train
+MSG0213,jawal kapal minggu ini kapan saja,jadwal_lokasi,jad_03,typo,dummy,train
+MSG0215,cara bikin website pakai react,luar_konteks,lua_07,none,dummy,train
+MSG0217,baal masuk lagi tidak sore ini,produk_harga,pro_34,typo,dummy,train
+MSG0219,antrean udah dibuka blm hari ini,antrean_pemesanan,ant_03,slang,dummy,train
+MSG0221,minimal pembelian bawal berapa kg,produk_harga,pro_33,none,dummy,train
+MSG0222,"peta lokasiya salah, saya jadi nyasar",keluhan,kel_32,typo,dummy,train
+MSG0223,"sudah tranfer, selanjutnya apa",antrean_pemesanan,ant_26,typo,dummy,train
+MSG0224,selar 20 kilo yang saya ambil banyak yang hancur,keluhan,kel_22,none,dummy,train
+MSG0226,ada cumi atau udang gak?,produk_harga,pro_28,slang,dummy,train
+MSG0228,lokasi penjualannya di sebelah mana ya,jadwal_lokasi,jad_05,none,dummy,train
+MSG0229,selain layang ada apa lagi,produk_harga,pro_19,none,dummy,train
+MSG0230,kira kira hari senin sdh sandar blm,jadwal_lokasi,jad_28,slang,dummy,train
+MSG0232,mau tambah pesanan selar 5 kg lagi bisa?,antrean_pemesanan,ant_20,none,dummy,train
+MSG0234,perkiraan sampai dermaga jam beraa,jadwal_lokasi,jad_22,typo,dummy,train
+MSG0237,"halo, harga kembung brapa per kilo?",produk_harga,pro_01,slang,dummy,train
+MSG0245,tongkol yang saya terima kemarin sudah tidak segar,keluhan,kel_01,none,dummy,train
+MSG0246,ikan yang datang beda dengan yang saya pean,keluhan,kel_12,typo,dummy,train
+MSG0247,kak masih ada stok yang 10 kg gak utk kembung,produk_harga,pro_21,slang,dummy,train
+MSG0248,berapa lama lagi kapalya sampai,jadwal_lokasi,jad_31,typo,dummy,train
+MSG0249,jual pulsa nggak?,luar_konteks,lua_15,slang,dummy,train
+MSG0252,jadwal kapal minggu ini kapan saja,jadwal_lokasi,jad_03,none,dummy,train
+MSG0253,bs bantu kerjakan pr matematika?,luar_konteks,lua_04,slang,dummy,train
+MSG0255,penjualan mulai jam berapa setelah kapal tiba,jadwal_lokasi,jad_14,none,dummy,train
+MSG0256,"halo, harga layang berapa per kilo?",produk_harga,pro_01,none,dummy,train
+MSG0257,kurs harga emas hari ini,luar_konteks,lua_38,none,dummy,train
+MSG0258,bisa titip ambil nomor untuk teman?,antrean_pemesanan,ant_16,none,dummy,train
+MSG0259,"kecewa, layang nya banyak yang rusak",keluhan,kel_08,none,dummy,train
+MSG0269,cara pre order kembung gimana,antrean_pemesanan,ant_05,none,dummy,train
+MSG0270,pelayanannya lambat sekali hari ini,keluhan,kel_20,none,dummy,train
+MSG0272,pre order ditutup jam berapa,antrean_pemesanan,ant_23,none,dummy,train
+MSG0274,kenapa langit warnana biru,luar_konteks,lua_36,typo,dummy,train
+MSG0275,minimal pembelian bawal brp kg,produk_harga,pro_33,slang,dummy,train
+MSG0276,"peta lokasinya salah, saya jadi nyasar",keluhan,kel_32,none,dummy,train
+MSG0277,saya mau booking tongkol 20 kilo untuk sore ini,antrean_pemesanan,ant_06,none,dummy,train
+MSG0278,saya mau booking bawal 5 kg untuk minggu ini,antrean_pemesanan,ant_06,none,dummy,train
+MSG0281,"saya komplain, bawal nya bau",keluhan,kel_13,none,dummy,train
+MSG0282,"tolong diperbaiki, halaman peanan tidak bisa dibuka",keluhan,kel_25,typo,dummy,train
+MSG0285,bisa bantu kerjakan pr matematika?,luar_konteks,lua_04,none,dummy,train
+MSG0287,petugasnya kurang ramah,keluhan,kel_09,none,dummy,train
+MSG0288,buatkan caption instagram untuk warng saya,luar_konteks,lua_25,typo,dummy,train
+MSG0289,"selamat pagi, tolong bookingkan ckalang 100 kg?",antrean_pemesanan,ant_32,typo,dummy,train
+MSG0290,pak daftar akun nya lewat mana,antrean_pemesanan,ant_19,none,dummy,train
+MSG0292,bisa minta info harga bawal dan tenggiri,produk_harga,pro_24,none,dummy,train
+MSG0293,bang daftar akun nya lewat mana,antrean_pemesanan,ant_19,none,dummy,train
+MSG0294,kapal datang hari rabu jam brp,jadwal_lokasi,jad_07,slang,dummy,train
+MSG0295,ikan yang datang beda dengan yang saya pesan,keluhan,kel_12,none,dummy,train
+MSG0296,saya mau beli baal tapi tidak bisa datang?,antrean_pemesanan,ant_29,typo,dummy,train
+MSG0298,"selamat pagi, lokasi penjualannya di sebelah mana ya",jadwal_lokasi,jad_05,none,dummy,train
+MSG0302,selar nya kondisinya bagus tidak besok,produk_harga,pro_11,none,dummy,train
+MSG0304,kurs lowongan kerja hari ini,luar_konteks,lua_38,none,dummy,train
+MSG0305,pre order diutup jam berapa,antrean_pemesanan,ant_23,typo,dummy,train
+MSG0306,saya antrean noor berapa sekarang,antrean_pemesanan,ant_02,typo,dummy,train
+MSG0307,"saya komplain, cakalang nya bau",keluhan,kel_13,none,dummy,train
+MSG0308,kalau ambil 10 kg selar totalnya jadi brp,produk_harga,pro_13,slang,dummy,train
+MSG0309,"sudah transfer, selanjutnya apa",antrean_pemesanan,ant_26,none,dummy,train
+MSG0310,antrean sudah dibuka belum sekarang,antrean_pemesanan,ant_03,none,dummy,train
+MSG0313,"selamat pagi, ada layang tidak?",produk_harga,pro_05,none,dummy,train
+MSG0315,pak nomor yg dipanggil skrg brp,antrean_pemesanan,ant_11,slang,dummy,train
+MSG0317,notifikasi ga pernah masuk ke saya,keluhan,kel_21,slang,dummy,train
+MSG0321,kapal jadi berangkat pagi ini?,jadwal_lokasi,jad_27,none,dummy,train
+MSG0323,harga grosir selar berapa,produk_harga,pro_29,none,dummy,train
+MSG0325,"halo, harga layang beraa per kilo",produk_harga,pro_01,typo,dummy,train
+MSG0329,kapal berikutnya masuk tanggal berapa,jadwal_lokasi,jad_10,none,dummy,train
+MSG0331,min jenis ikan nya apa aja ya!,produk_harga,pro_15,slang,dummy,train
+MSG0338,kira kira hari minggu suah sandar belum,jadwal_lokasi,jad_28,typo,dummy,train
+MSG0339,kalau tidak punya hp bisa didaftarkan petugas?,antrean_pemesanan,ant_13,none,dummy,train
+MSG0340,"kecewa, kembung nya banyak yg rusak",keluhan,kel_08,slang,dummy,train
+MSG0342,kak masih ada stok yg 100 kg gak utk tongkol,produk_harga,pro_21,slang,dummy,train
+MSG0343,tenggiri udah habis blm,produk_harga,pro_16,slang,dummy,train
+MSG0346,sy mau melamar kerja jadi abk bs?,luar_konteks,lua_34,slang,dummy,train
+MSG0348,harga bbm bagaimana ya,luar_konteks,lua_01,none,dummy,train
+MSG0351,nomor gue dilewati padahal gue ada di lokasi,keluhan,kel_10,slang,dummy,train
+MSG0353,"selamat pagi, nomor yang dipanggil sekarang berapa",antrean_pemesanan,ant_11,none,dummy,train
+MSG0354,minimal pembelian cakalang brp kg,produk_harga,pro_33,slang,dummy,train
+MSG0355,kak sebulan kapal masuk beapa kali,jadwal_lokasi,jad_15,typo,dummy,train
+MSG0356,pinjam uang bisa tidak,luar_konteks,lua_10,none,dummy,train
+MSG0358,dari terminal sibolga ke dermaga lewat mana,jadwal_lokasi,jad_09,none,dummy,train
+MSG0361,sistem antreannya nggak adil,keluhan,kel_23,slang,dummy,train
+MSG0362,tolong buatkan cv,luar_konteks,lua_32,none,dummy,train
+MSG0365,perkiraan sampai dermaga jam brapa,jadwal_lokasi,jad_22,slang,dummy,train
+MSG0369,menurutmu cuaca di medan bakal naik?,luar_konteks,lua_21,none,dummy,train
+MSG0372,harga grosir layang brp,produk_harga,pro_29,slang,dummy,train
+MSG0374,harga beras skrg berapa,luar_konteks,lua_40,slang,dummy,train
+MSG0378,min kapal tiba kapan ya?,jadwal_lokasi,jad_01,none,dummy,train
+MSG0381,bawal sdh habis blm,produk_harga,pro_16,slang,dummy,train
+MSG0382,kapal datang hari minggu jam berapa,jadwal_lokasi,jad_07,none,dummy,train
+MSG0385,pelayanannya lambat sekali pagi ini,keluhan,kel_20,none,dummy,train
+MSG0386,kembung ukuran besar harganya beda tidak,produk_harga,pro_23,typo,dummy,train
+MSG0388,"selamat pagi, kapal tiba kapan ya?",jadwal_lokasi,jad_01,none,dummy,train
+MSG0389,sy mau booking kembung 2 kg buat sore ini,antrean_pemesanan,ant_06,slang,dummy,train
+MSG0392,kapl berikutnya masuk tanggal berapa,jadwal_lokasi,jad_10,typo,dummy,train
+MSG0393,bisa minta info harga cakalang dan tenggiri,produk_harga,pro_24,none,dummy,train
+MSG0397,kira kira hari senin sudah sandar belum,jadwal_lokasi,jad_28,none,dummy,train
+MSG0399,petugasnya kuang ramah,keluhan,kel_09,typo,dummy,train
+MSG0400,"halo, jenis ikan nya apa aja ya",produk_harga,pro_15,slang,dummy,train
+MSG0402,paling banyak stoknya apa hari ini,produk_harga,pro_22,none,dummy,train
+MSG0407,kenapa pesanan aku ditolak tanpa alasan,keluhan,kel_11,slang,dummy,train
+MSG0409,tips diet cept kurus,luar_konteks,lua_27,typo,dummy,train
+MSG0415,bawal masuk lagi gak besok!,produk_harga,pro_34,slang,dummy,train
+MSG0416,jual pula tidak,luar_konteks,lua_15,typo,dummy,train
+MSG0417,sekarang ada kapal masuk?,jadwal_lokasi,jad_11,none,dummy,train
+MSG0418,harga grosir bawal brp,produk_harga,pro_29,slang,dummy,train
+MSG0421,ready layang hari ini?,produk_harga,pro_18,none,dummy,train
+MSG0422,bisa ubah berat pesanan dari 10 kg jadi setengah kwintal?,antrean_pemesanan,ant_27,none,dummy,train
+MSG0426,kurs film bioskop terbaru hari ini,luar_konteks,lua_38,none,dummy,train
+MSG0427,motor bisa mask sampai dermaga,jadwal_lokasi,jad_30,typo,dummy,train
+MSG0428,kalau ambil 10 kg bawal totalnya jadi berapa,produk_harga,pro_13,none,dummy,train
+MSG0434,tongkol per kg nya berapa kak,produk_harga,pro_20,none,dummy,train
+MSG0443,selar masih sisa brp kg?,produk_harga,pro_06,slang,dummy,train
+MSG0446,bisa cod di dermaga,antrean_pemesanan,ant_08,typo,dummy,train
+MSG0448,pak tlg bookingkan tongkol 20 kilo,antrean_pemesanan,ant_32,slang,dummy,train
+MSG0450,ada bawal tidak?,produk_harga,pro_05,none,dummy,train
+MSG0451,antrean sdh dibuka blm hari ini,antrean_pemesanan,ant_03,slang,dummy,train
+MSG0453,ada lowongan kerja tidak di sini,luar_konteks,lua_16,none,dummy,train
+MSG0455,jual pulsa tidak,luar_konteks,lua_15,typo,dummy,train
+MSG0457,penjualan mulai jam brp setelah kapal tiba,jadwal_lokasi,jad_14,slang,dummy,train
+MSG0458,mau tambah pesanan tongkol 10 kg lagi bisa?,antrean_pemesanan,ant_20,none,dummy,train
+MSG0459,rekening utk transfer atas nama siapa,antrean_pemesanan,ant_22,slang,dummy,train
+MSG0460,kalau sesi antrean ditutup masih bs daftar?!,antrean_pemesanan,ant_33,slang,dummy,train
+MSG0462,mau tambah pesnan tenggiri setengah kwintal lagi bisa!,antrean_pemesanan,ant_20,typo,dummy,train
+MSG0463,mengecewakan banget pelayanan sore ini,keluhan,kel_30,slang,dummy,train
+MSG0464,bisa nyanyi tidak,luar_konteks,lua_22,none,dummy,train
+MSG0466,buatkan capton instagram untuk warung saya,luar_konteks,lua_25,typo,dummy,train
+MSG0468,siapa pemilik kapal terbesar di dunia,luar_konteks,lua_24,none,dummy,train
+MSG0469,"kecewa, tenggiri nya banyak yg rusak!",keluhan,kel_08,slang,dummy,train
+MSG0470,stok di aplikasi ada tapi di dermaga katanya hais,keluhan,kel_18,typo,dummy,train
+MSG0471,bang ada layang ga?,produk_harga,pro_05,slang,dummy,train
+MSG0472,alamat dermaganya dimana?,jadwal_lokasi,jad_04,slang,dummy,train
+MSG0474,info kedatangan kapal dong pak,jadwal_lokasi,jad_20,none,dummy,train
+MSG0475,bisa minta info harga kembng dan cakalang,produk_harga,pro_24,typo,dummy,train
+MSG0478,selar 100 kg yang saya ambil banyak yang hancur,keluhan,kel_22,none,dummy,train
+MSG0481,saya antrean nomor brapa skrg,antrean_pemesanan,ant_02,slang,dummy,train
+MSG0483,harga cakalang brapa per kilo?,produk_harga,pro_01,slang,dummy,train
+MSG0490,mengecewakan banget pelayanan minggu ini,keluhan,kel_30,slang,dummy,train
+MSG0492,minimal pembelian kembung brapa kg,produk_harga,pro_33,slang,dummy,train
+MSG0494,min sebulan kapal masuk brapa kali,jadwal_lokasi,jad_15,slang,dummy,train
+MSG0496,rekening untuk transfr atas nama siapa,antrean_pemesanan,ant_22,typo,dummy,train
+MSG0499,bisa minta info harga selar dan layang,produk_harga,pro_24,none,dummy,train
+MSG0501,min sebulan kapal masuk brp kali,jadwal_lokasi,jad_15,slang,dummy,train
+MSG0507,paling banyak stoknya apa besok,produk_harga,pro_22,none,dummy,train
+MSG0511,tulis kode python utk sorting,luar_konteks,lua_39,slang,dummy,train
+MSG0514,saya mau beli tenggiri tapi tidak bisa datang,antrean_pemesanan,ant_29,none,dummy,train
+MSG0515,tlg buatkan cv,luar_konteks,lua_32,slang,dummy,train
+MSG0516,bisa minta info harga kembung dan tongkol,produk_harga,pro_24,none,dummy,train
+MSG0517,sdh bayar lunas tp tercatat blm bayar,keluhan,kel_33,slang,dummy,train
+MSG0518,selain bawal ada apa lagi,produk_harga,pro_19,none,dummy,train
+MSG0519,paling banyak stoknya apa minggu ini,produk_harga,pro_22,none,dummy,train
+MSG0526,cara merawat kucing yang sakit,luar_konteks,lua_23,none,dummy,train
+MSG0527,layang sama selar lebih mahal yg mana?,produk_harga,pro_08,slang,dummy,train
+MSG0528,tenggiri yg saya terima kmrn sudah tidak segar,keluhan,kel_01,slang,dummy,train
+MSG0529,kapal jadi berangkat sore ini?,jadwal_lokasi,jad_27,none,dummy,train
+MSG0533,ikan apa aja yg tersedia hari ini?,produk_harga,pro_04,slang,dummy,train
+MSG0534,bs cod di dermaga?!,antrean_pemesanan,ant_08,slang,dummy,train
+MSG0536,"saya komplain, kembung nya bau",keluhan,kel_13,none,dummy,train
+MSG0537,tips diet cepat kurus,luar_konteks,lua_27,none,dummy,train
+MSG0539,kok nomor antrean sy hilang,keluhan,kel_28,slang,dummy,train
+MSG0540,admin lama banget balasnya,keluhan,kel_04,slang,dummy,train
+MSG0542,kembung nya kondisinya bagus gak skrg,produk_harga,pro_11,slang,dummy,train
+MSG0543,layang masih sisa brp kg?,produk_harga,pro_06,slang,dummy,train
+MSG0546,mau tambah pesnan tongkol 2 kg lagi bisa,antrean_pemesanan,ant_20,typo,dummy,train
+MSG0547,harga beras skrg brapa,luar_konteks,lua_40,slang,dummy,train
+MSG0548,kapal telat tidak pagi ini?,jadwal_lokasi,jad_18,none,dummy,train
+MSG0549,"selamat pagi, admin lama sekali balasnya",keluhan,kel_04,none,dummy,train
+MSG0550,selar 20 kilo yg sy ambil banyak yg hancur,keluhan,kel_22,slang,dummy,train
+MSG0551,menurutmu harga bbm bakal naik?,luar_konteks,lua_21,none,dummy,train
+MSG0552,saya sudah datang jauh jauh tapi kapal batal tana kabar,keluhan,kel_27,typo,dummy,train
+MSG0554,udh transfer tp blm diverifikasi sampai sekarang,keluhan,kel_07,slang,dummy,train
+MSG0556,antrean sudah dibuka belum hari ini,antrean_pemesanan,ant_03,none,dummy,train
+MSG0558,adin lama sekali balasnya,keluhan,kel_04,typo,dummy,train
+MSG0559,kalau sesi antren ditutup masih bisa daftar,antrean_pemesanan,ant_33,typo,dummy,train
+MSG0560,siaa pemilik kapal terbesar di dunia,luar_konteks,lua_24,typo,dummy,train
+MSG0563,bisa ubah berat pesanan dari 5 kg jadi 100 kg?,antrean_pemesanan,ant_27,none,dummy,train
+MSG0565,brp lama lagi kapalnya sampai,jadwal_lokasi,jad_31,slang,dummy,train
+MSG0566,selar sama tenggiri lebih mahal yang mana?,produk_harga,pro_08,none,dummy,train
+MSG0568,minimal pembelian tenggiri brapa kg,produk_harga,pro_33,slang,dummy,train
+MSG0569,kapal sandar pagi ini tidak?,jadwal_lokasi,jad_02,none,dummy,train
+MSG0570,cakalang masih sisa brp kg?,produk_harga,pro_06,slang,dummy,train
+MSG0571,berapa lama lagi kapalnya sampai,jadwal_lokasi,jad_31,none,dummy,train
+MSG0576,saya mau beli cakalang tapi tidak bisa datang,antrean_pemesanan,ant_29,none,dummy,train
+MSG0578,tulis kode python untuk sorting,luar_konteks,lua_39,none,dummy,train
+MSG0581,ready selar besok?,produk_harga,pro_18,none,dummy,train
+MSG0582,gue mau melamar kerja jadi abk bisa?,luar_konteks,lua_34,slang,dummy,train
+MSG0583,ada cumi atau udang tdk?,produk_harga,pro_28,slang,dummy,train
+MSG0584,cakalang 2 kg yang saya ambil banyak yang hancur,keluhan,kel_22,none,dummy,train
+MSG0586,saya mau beli layang tapi tidak bisa datang,antrean_pemesanan,ant_29,none,dummy,train
+MSG0589,jenis ikan nya apa saja ya,produk_harga,pro_15,none,dummy,train
+MSG0590,pengumuman jadwl dilihat di mana,jadwal_lokasi,jad_32,typo,dummy,train
+MSG0591,ramalan zoiak hari ini,luar_konteks,lua_31,typo,dummy,train
+MSG0592,kalau ambil 5 kg tongkol totalnya jadi brp,produk_harga,pro_13,slang,dummy,train
+MSG0596,kembalian aku kurang tadi,keluhan,kel_31,slang,dummy,train
+MSG0598,dari terminal sibolga ke dermaga leat mana,jadwal_lokasi,jad_09,typo,dummy,train
+MSG0599,antrean sdh dibuka blm besok,antrean_pemesanan,ant_03,slang,dummy,train
+MSG0602,gak bisa login dari tadi,keluhan,kel_16,slang,dummy,train
+MSG0603,pak jenis ikan nya apa aja ya,produk_harga,pro_15,slang,dummy,train
+MSG0608,kembung masuk lagi ga sore ini,produk_harga,pro_34,slang,dummy,train
+MSG0609,pak nomor yang dipanggil sekarang berapa,antrean_pemesanan,ant_11,none,dummy,train
+MSG0610,kalau ambil 10 kg selar totalnya jadi brapa?,produk_harga,pro_13,slang,dummy,train
+MSG0612,bang sebulan kapal masuk berapa kali,jadwal_lokasi,jad_15,none,dummy,train
+MSG0613,saya mau melamar kerja jadi abk bs?,luar_konteks,lua_34,slang,dummy,train
+MSG0615,"tlong diperbaiki, halaman pesanan tidak bisa dibuka",keluhan,kel_25,typo,dummy,train
+MSG0617,tolong buakan puisi tentang laut,luar_konteks,lua_02,typo,dummy,train
+MSG0618,sudah transfer tapi belum diverifikasi sampai skrg,keluhan,kel_07,slang,dummy,train
+MSG0620,gue mau beli tenggiri tp nggak bisa datang,antrean_pemesanan,ant_29,slang,dummy,train
+MSG0621,tenggiri masuk lagi tidak sekaang,produk_harga,pro_34,typo,dummy,train
+MSG0624,minmal pembelian layang berapa kg,produk_harga,pro_33,typo,dummy,train
+MSG0625,satu akun bisa ambil berapa nomr,antrean_pemesanan,ant_24,typo,dummy,train
+MSG0631,saya mau booking tongkol 50 kg untuk besok,antrean_pemesanan,ant_06,none,dummy,train
+MSG0632,pesan dulu ambil besok bs?,antrean_pemesanan,ant_18,slang,dummy,train
+MSG0633,ready kembung sore ini?,produk_harga,pro_18,none,dummy,train
+MSG0637,mengecewakan banget pelayanan skrg,keluhan,kel_30,slang,dummy,train
+MSG0641,mau tambah pesanan cakalang 20 kilo lagi bisa,antrean_pemesanan,ant_20,typo,dummy,train
+MSG0645,jadwal pelayaran bulan depan sdh ada?,jadwal_lokasi,jad_29,slang,dummy,train
+MSG0646,pemilu gimana ya,luar_konteks,lua_01,slang,dummy,train
+MSG0648,status pesnan saya apa ya,antrean_pemesanan,ant_21,typo,dummy,train
+MSG0649,bang jenis ikan nya apa saja ya,produk_harga,pro_15,none,dummy,train
+MSG0650,menurutmu jadwal kereta bakal naik?,luar_konteks,lua_21,none,dummy,train
+MSG0651,notifikasi gak pernah masuk ke aku,keluhan,kel_21,slang,dummy,train
+MSG0652,mengecewakan sekali pelayanan pagi ini,keluhan,kel_30,none,dummy,train
+MSG0653,saya mau melamar kerja jadi abk bisa?,luar_konteks,lua_34,none,dummy,train
+MSG0654,ready kembung hari ini?,produk_harga,pro_18,none,dummy,train
+MSG0655,bawal sekilo berapa ya hari ini,produk_harga,pro_02,typo,dummy,train
+MSG0657,kira kira hari minggu udah sandar belum,jadwal_lokasi,jad_28,slang,dummy,train
+MSG0658,sudah transfer tapi belum diverifikasi sampai sekarang,keluhan,kel_07,none,dummy,train
+MSG0659,kapal sandar hari ini gak?,jadwal_lokasi,jad_02,slang,dummy,train
+MSG0662,"permisi, jenis ikan nya apa aja ya!",produk_harga,pro_15,slang,dummy,train
+MSG0664,sapa pemilik kapal terbesar di dunia,luar_konteks,lua_24,typo,dummy,train
+MSG0665,bawal sekilo brp ya sekarang?,produk_harga,pro_02,slang,dummy,train
+MSG0666,pnjam uang bisa tidak,luar_konteks,lua_10,typo,dummy,train
+MSG0669,kak nomor yg dipanggil sekarang brapa,antrean_pemesanan,ant_11,slang,dummy,train
+MSG0670,kira kira hari minggu sudah sandar belum,jadwal_lokasi,jad_28,none,dummy,train
+MSG0672,nomor sy dilewati padahal sy ada di lokasi!,keluhan,kel_10,slang,dummy,train
+MSG0673,pelayanannya lambat sekali sekarang,keluhan,kel_20,none,dummy,train
+MSG0674,bisa ubah berat pesanan dari 20 kilo jadi 100 kg?,antrean_pemesanan,ant_27,none,dummy,train
+MSG0677,selar masih sisa berapa kg?,produk_harga,pro_06,none,dummy,train
+MSG0683,"saya komplain, layang nya bau",keluhan,kel_13,none,dummy,train
+MSG0684,daftar akun nya lewat mana,antrean_pemesanan,ant_19,none,dummy,train
+MSG0685,jual pulsa gak?,luar_konteks,lua_15,slang,dummy,train
+MSG0686,kak admin lama sekali balasnya,keluhan,kel_04,none,dummy,train
+MSG0687,saya mau beli kembung tapi tidak bisa datang,antrean_pemesanan,ant_29,none,dummy,train
+MSG0688,beraaan selar sekarang,produk_harga,pro_31,typo,dummy,train
+MSG0689,tolong bookingkan cakalang 100 kg,antrean_pemesanan,ant_32,none,dummy,train
+MSG0693,sebulan kapal masuk brapa kali,jadwal_lokasi,jad_15,slang,dummy,train
+MSG0695,mengecewakan sekali pelayanan minggu ini,keluhan,kel_30,none,dummy,train
+MSG0696,kalau nomor sy terlewat gmn,antrean_pemesanan,ant_17,slang,dummy,train
+MSG0697,kapal telat tidak minggu ini,jadwal_lokasi,jad_18,typo,dummy,train
+MSG0702,pelayanannya lambat banget sekarang,keluhan,kel_20,slang,dummy,train
+MSG0703,siapa presiden indonesia sekarang,luar_konteks,lua_03,none,dummy,train
+MSG0704,brp orang lagi di depan aku,antrean_pemesanan,ant_12,slang,dummy,train
+MSG0707,kira kira hari sabtu sudah sandar belum,jadwal_lokasi,jad_28,none,dummy,train
+MSG0708,menurutmu harga emas bakal naik?,luar_konteks,lua_21,none,dummy,train
+MSG0709,bisa nyanyi nggak?,luar_konteks,lua_22,slang,dummy,train
+MSG0713,cara pre order tenggiri gimana,antrean_pemesanan,ant_05,none,dummy,train
+MSG0715,min lokasi penjualannya di sebelah mana ya,jadwal_lokasi,jad_05,none,dummy,train
+MSG0716,cara merawat kucing yg sakit,luar_konteks,lua_23,slang,dummy,train
+MSG0720,layng per kg nya berapa bang,produk_harga,pro_20,typo,dummy,train
+MSG0722,bawal 5 kg yang gue ambil banyak yang hancur!,keluhan,kel_22,slang,dummy,train
+MSG0723,bisa minta info harga selar dan tenggiri,produk_harga,pro_24,none,dummy,train
+MSG0725,sdh bayar lunas tapi tercatat blm bayar!,keluhan,kel_33,slang,dummy,train
+MSG0726,kalau tdk punya hp bs didaftarkan petugas?,antrean_pemesanan,ant_13,slang,dummy,train
+MSG0728,tulis kode python untk sorting,luar_konteks,lua_39,typo,dummy,train
+MSG0732,bayarnya bs transfer?,antrean_pemesanan,ant_07,slang,dummy,train
+MSG0740,saya udah datang jauh jauh tp kapal batal tanpa kabar,keluhan,kel_27,slang,dummy,train
+MSG0741,kenpa langit warnanya biru,luar_konteks,lua_36,typo,dummy,train
+MSG0744,skor bola semalam bagaimana ya,luar_konteks,lua_01,none,dummy,train
+MSG0747,saya mau booking selar 10 kg untuk sekarang,antrean_pemesanan,ant_06,none,dummy,train
+MSG0748,kalau sesi antrean ditutup mash bisa daftar,antrean_pemesanan,ant_33,typo,dummy,train
