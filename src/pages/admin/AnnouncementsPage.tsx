@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { MessageCircle, Pencil, Plus, Trash2 } from 'lucide-react'
+import { MessageCircle, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
 import { Card, EmptyState, ErrorState, PageHeader, Spinner } from '../../components/ui/Display'
 import { Field, TextArea, TextInput } from '../../components/ui/Field'
@@ -33,6 +33,17 @@ function AnnouncementForm(props: { item?: Announcement; onSaved: () => Promise<v
     }
   }
 
+  async function generateDraft() {
+    setError('')
+    const result = await run(function () {
+      return notificationService.draftAnnouncement()
+    }, 'Draf pengumuman siap disunting sebelum dikirim.')
+    if (result.ok && result.value) {
+      setTitle(result.value.title)
+      setMessage(result.value.message)
+    }
+  }
+
   function onTitle(event: React.ChangeEvent<HTMLInputElement>) {
     setTitle(event.target.value)
   }
@@ -50,13 +61,20 @@ function AnnouncementForm(props: { item?: Announcement; onSaved: () => Promise<v
         <TextArea value={message} onChange={onMessage} className="min-h-32" />
       </Field>
       {error ? <p className="rounded-xl bg-coral-50 px-4 py-3 text-sm font-medium text-coral-700">{error}</p> : null}
-      <div className="flex justify-end gap-2">
-        <Button variant="secondary" onClick={props.onClose}>
-          Batal
-        </Button>
-        <Button type="submit" variant="accent" loading={busy}>
-          {item ? 'Simpan' : 'Kirim'}
-        </Button>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        {!item ? (
+          <Button type="button" variant="secondary" icon={<Sparkles className="size-4" />} loading={busy} onClick={generateDraft}>
+            Buat Draf AI
+          </Button>
+        ) : <span />}
+        <div className="flex justify-end gap-2">
+          <Button variant="secondary" onClick={props.onClose}>
+            Batal
+          </Button>
+          <Button type="submit" variant="accent" loading={busy}>
+            {item ? 'Simpan' : 'Kirim'}
+          </Button>
+        </div>
       </div>
     </form>
   )

@@ -30,7 +30,7 @@ export function LoginPage() {
     if (result.ok && result.value) {
       navigate(result.value.role === 'user' ? '/beranda' : '/admin', { replace: true })
     } else {
-      setError('Username atau katasandi salah.')
+      setError(result.error || 'Username atau katasandi salah.')
     }
   }
 

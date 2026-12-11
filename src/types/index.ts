@@ -211,6 +211,7 @@ export interface AssistantSettings {
   avatar: string
   greeting: string
   instruction: string
+  provider?: 'gemini' | 'deepseek'
   model: string
   thinking: boolean
   enabled: boolean

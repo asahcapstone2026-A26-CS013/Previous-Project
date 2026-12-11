@@ -1,0 +1,14 @@
+{
+  "transaksi: baris duplikat persis": 26,
+  "tiket_antrean: baris duplikat persis": 17,
+  "item_transaksi: baris duplikat persis": 19,
+  "transaksi: metode_bayar kosong": 15,
+  "tiket_antrean: selesai_pada kosong padahal status Selesai": 9,
+  "item_transaksi: berat_kg pakai koma desimal (teks)": 57,
+  "item_transaksi: nama_ikan beda huruf besar/spasi (kolom tambahan khusus versi mentah)": 96,
+  "transaksi: dibuat_pada format dd/mm/yyyy HH:MM": 53,
+  "transaksi: metode_bayar huruf besar": 39,
+  "item_transaksi: berat_kg salah ketik x100 (outlier)": 6,
+  "item_transaksi: berat_kg negatif": 3,
+  "tiket_antrean: selesai_pada lebih awal dari mulai_dilayani": 4
+}
