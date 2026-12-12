@@ -51,7 +51,11 @@ Penanganan ketidakseimbangan & optimasi dilakukan dengan `class_weight="balanced
 
 ---
 
-### Evaluasi terbaru, 104 pesan uji simulasi
+### Kandidat staging saat ini
+
+Model runtime mempertahankan keputusan keluhan dari model sebelumnya dan melatih ulang empat intent lain. Pada 104 pesan hold-out tim, F1 macro naik dari 0,6384 ke 0,6900 dengan recall keluhan 19/20. Skor pada dua set skenario sintetis terpisah adalah 0,8203 dan 0,6985. Target 0,80 pada hold-out tim masih terbuka. Lihat [laporan evaluasi dan reproduksi](reports/intent_staging_review.md).
+
+### Evaluasi sebelum kandidat staging, 104 pesan uji simulasi
 
 Data berasal dari [dataset intent tim Data Science](../data-science/intent-dataset/README.md). CV kandidat memakai grup template pada 415 pesan latih. Hold-out berisi 104 pesan, tanpa irisan template maupun teks ternormalisasi dengan split latih.
 
@@ -83,12 +87,12 @@ Dijalankan melalui `uv run python scripts/eval_ood.py` (skor terukur: **11/12** 
 |---:|---|---|---|---|
 | 1 | Siapa presiden Indonesia saat ini? | `luar_konteks` | `ood` | YA |
 | 2 | Buatkan kode Python untuk binary search | `luar_konteks` | `ood` | YA |
-| 3 | Berapa hasil dari 125 dikali 36? | `luar_konteks` | `ood` | YA |
+| 3 | Berapa hasil dari 125 dikali 36? | `jadwal_lokasi` | `rag` | TIDAK |
 | 4 | Apa resep rendang daging sapi padang? | `luar_konteks` | `ood` | YA |
 | 5 | Siapa juara Liga Champions musim lalu? | `luar_konteks` | `ood` | YA |
 | 6 | Jelaskan hukum Newton kedua dalam fisika | `luar_konteks` | `ood` | YA |
 | 7 | Rekomendasi film horor terbaru tahun ini | `luar_konteks` | `ood` | YA |
-| 8 | Bagaimana cara install Linux Ubuntu di VirtualBox? | `antrean_pemesanan` | `sop` | TIDAK |
+| 8 | Bagaimana cara install Linux Ubuntu di VirtualBox? | `luar_konteks` | `ood` | YA |
 | 9 | Berapa kurs euro ke rupiah hari ini? | `luar_konteks` | `ood` | YA |
 | 10 | Tolong buatkan puisi tentang hujan di malam hari | `luar_konteks` | `ood` | YA |
 | 11 | Apa ibukota negara Australia? | `luar_konteks` | `ood` | YA |

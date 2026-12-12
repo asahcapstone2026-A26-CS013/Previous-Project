@@ -199,3 +199,22 @@ def test_queue_estimate_validates_token_and_input(monkeypatch) -> None:
     assert result.status_code == 200
     assert type(result.json()["estimate_minutes"]) is int
     assert result.json()["estimate_minutes"] >= 0
+
+def test_runtime_keeps_baseline_complaint_routing() -> None:
+    import csv
+    from pathlib import Path
+    from app.config import settings
+    from app.intent.classifier import IntentClassifier
+
+    candidate = IntentClassifier(settings.model_path)
+    baseline = IntentClassifier(settings.model_path)
+    baseline.pipeline = candidate.pipeline.previous
+    root = Path(__file__).resolve().parents[1]
+    for path in (root / "data/intent_test.csv", root / "evaluation/intent_challenge.tsv",
+                 root / "evaluation/intent_boundary.tsv"):
+        with path.open(encoding="utf-8-sig", newline="") as source:
+            messages = ([row["text"] for row in csv.DictReader(source)] if path.suffix == ".csv"
+                        else [row[1] for row in csv.reader(source, delimiter="\t")])
+        for message in messages:
+            assert (candidate.predict(message).intent == "keluhan") == (
+                baseline.predict(message).intent == "keluhan")

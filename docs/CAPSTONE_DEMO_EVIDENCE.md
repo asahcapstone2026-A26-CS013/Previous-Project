@@ -33,3 +33,7 @@ Pemeriksaan ini menyiapkan staging dengan data simulasi. Status checklist publik
 | Checklist | A7, A8, A31, C7, C9, C18 tetap menunggu bukti. Status kriteria lokal yang sudah lulus tetap dipertahankan. |
 
 Pilih branch develop di Netlify dan Streamlit. Gunakan proyek Neon demo terpisah dan set environment sebagaimana tertulis dalam panduan. Uji publik minimal mencatat SHA, URL, tanggal, perangkat, jaringan, dan hasil. Untuk Gemini 2.5, Google mendokumentasikan pengalihan ke model pengganti. Catat model yang dijawab provider saat smoke test karena hasil dan tarif dapat mengikuti model pengganti.
+
+## Evaluasi model intent lanjutan
+
+Model staging menaikkan F1 macro hold-out tim dari 0,6384 ke 0,6900, menjaga recall keluhan 19/20. Target internal 0,80 pada hold-out utama masih terbuka. Uji 50 skenario tambahan mencapai 0,8203 dan uji 40 skenario batas mencapai 0,6985. Lihat [laporan model](../ai-service/reports/intent_staging_review.md). Status hosting, provider aktif, dan penerimaan UMKM tetap menunggu bukti.
