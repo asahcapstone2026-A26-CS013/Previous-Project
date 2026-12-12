@@ -1,0 +1,38 @@
+asli,prediksi,keyakinan,noise,teks_asli,teks_normalisasi
+antrean_pemesanan,produk_harga,0.384,slang,estimasi giliran sy berapa menit lagi,estimasi giliran sy berapa menit lagi
+luar_konteks,keluhan,0.405,typo,tlong pesankan ojek online,tlong pesankan ojek online
+keluhan,antrean_pemesanan,0.491,none,aplikasinya error terus waktu ambil nomor,aplikasinya error terus waktu ambil nomor
+keluhan,antrean_pemesanan,0.641,slang,"selamat pagi, gue mau protes soal antrean tadi pagi",selamat pagi gue mau protes soal antrean tadi pagi
+produk_harga,jadwal_lokasi,0.454,slang,katalog ikannya bisa dilihat dimana,katalog ikannya bisa dilihat dimana
+antrean_pemesanan,keluhan,0.768,slang,pesanan sy sudah dikonfirmasi blm,pesanan sy sudah dikonfirmasi belum
+luar_konteks,produk_harga,0.481,none,berapa hasil 125 dikali 8,berapa hasil 125 dikali 8
+keluhan,antrean_pemesanan,0.858,none,antrean saya diserobot orang lain,antrean saya diserobot orang lain
+jadwal_lokasi,keluhan,0.51,slang,"gue dari luar kota, patokan lokasinya apa",gue dari luar kota patokan lokasinya apa
+antrean_pemesanan,keluhan,0.497,slang,pesanan aku udah dikonfirmasi blm,pesanan aku udah dikonfirmasi belum
+jadwal_lokasi,antrean_pemesanan,0.801,typo,bisa datang maam hari,bisa datang maam hari
+jadwal_lokasi,luar_konteks,0.459,none,hari senin libur tidak?,hari senin libur tidak
+jadwal_lokasi,keluhan,0.612,none,"saya dari luar kota, patokan lokasinya apa",saya dari luar kota patokan lokasinya apa
+jadwal_lokasi,luar_konteks,0.468,none,hari rabu libur tidak?,hari rabu libur tidak
+keluhan,antrean_pemesanan,0.933,none,"selamat pagi, ini bagaimana, pesanan saya diambil orang lain",selamat pagi ini bagaimana pesanan saya diambil orang lain
+jadwal_lokasi,antrean_pemesanan,0.709,none,bisa datang malam hari?,bisa datang malam hari
+keluhan,antrean_pemesanan,0.908,none,"bang ini bagaimana, pesanan saya diambil orang lain",bang ini bagaimana pesanan saya diambil orang lain
+keluhan,antrean_pemesanan,0.91,none,"min ini bagaimana, pesanan saya diambil orang lain",admin ini bagaimana pesanan saya diambil orang lain
+luar_konteks,jadwal_lokasi,0.618,slang,hotel murah dekat pelabuhan dmn,hotel murah dekat pelabuhan dimana
+luar_konteks,jadwal_lokasi,0.621,typo,hotel murah dekt pelabuhan di mana,hotel murah dekt pelabuhan di mana
+luar_konteks,jadwal_lokasi,0.618,slang,hotel murah dekat pelabuhan dimana,hotel murah dekat pelabuhan dimana
+keluhan,antrean_pemesanan,0.949,none,"pak ini bagaimana, pesanan saya diambil orang lain",pak ini bagaimana pesanan saya diambil orang lain
+produk_harga,jadwal_lokasi,0.505,none,katalog ikannya bisa dilihat di mana,katalog ikannya bisa dilihat di mana
+jadwal_lokasi,luar_konteks,0.488,typo,hari senin libur tdak,hari senin libur tdak
+jadwal_lokasi,luar_konteks,0.512,slang,hari jumat libur gak?,hari jumat libur tidak
+jadwal_lokasi,keluhan,0.478,slang,"sy dari luar kota, patokan lokasinya apa?",sy dari luar kota patokan lokasinya apa
+luar_konteks,antrean_pemesanan,0.305,none,jam berapa sekarang di london,jam berapa sekarang di london
+jadwal_lokasi,luar_konteks,0.468,slang,hari rabu libur ga?,hari rabu libur tidak
+luar_konteks,antrean_pemesanan,0.305,slang,jam berapa skrg di london,jam berapa sekarang di london
+keluhan,antrean_pemesanan,0.624,none,bang saya mau protes soal antrean tadi pagi,bang saya mau protes soal antrean tadi pagi
+produk_harga,luar_konteks,0.444,slang,harga kembung naik nggak pagi ini?,harga kembung naik nggak pagi ini
+keluhan,antrean_pemesanan,0.91,slang,"min ini gimana, pesanan saya diambil orang lain",admin ini bagaimana pesanan saya diambil orang lain
+antrean_pemesanan,keluhan,0.817,none,pesanan saya sudah dikonfirmasi belum,pesanan saya sudah dikonfirmasi belum
+keluhan,antrean_pemesanan,0.685,slang,sy mau protes soal antrean tadi pagi?,sy mau protes soal antrean tadi pagi
+antrean_pemesanan,keluhan,0.906,typo,psanan saya sudah dikonfirmasi belum,psanan saya sudah dikonfirmasi belum
+keluhan,antrean_pemesanan,0.834,slang,antrean sy diserobot orang lain,antrean sy diserobot orang lain
+jadwal_lokasi,produk_harga,0.47,slang,hari minggu libur tdk?,hari minggu libur tidak
