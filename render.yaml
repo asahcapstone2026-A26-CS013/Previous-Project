@@ -1,9 +1,10 @@
 services:
   - type: web
     name: kmkl-capstone-api
+    branch: develop
     runtime: node
     plan: free
-    buildCommand: npm ci && npm run build:server
+    buildCommand: npm ci --include=dev && npm run build:server
     startCommand: npm start
     healthCheckPath: /health
     envVars:
@@ -23,6 +24,7 @@ services:
         sync: false
   - type: web
     name: kmkl-capstone-ai
+    branch: develop
     runtime: docker
     plan: free
     rootDir: ai-service

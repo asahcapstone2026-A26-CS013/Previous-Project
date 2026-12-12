@@ -17,3 +17,19 @@ Audit 12 Desember 2026 WIB. Dasar integrasi `develop` adalah commit `63c6ba7`. P
 Validasi skema Express menggunakan validator internal. Panduan Project Plan menyebut Joi. Side Quest yang sudah tersedia termasuk Axios, Git/GitHub, Swagger, penyimpanan PostgreSQL, responsif melalui Tailwind, dan riwayat AI. Keberhasilan hosting bukan bagian dari bukti lokal.
 
 Saat layanan publik sudah tersedia, uji menggunakan commit yang sama pada semua layanan. Simpan log health check dan waktu respons demo. Jika rilis regresi, gunakan deploy terakhir yang lulus pada Netlify dan Render dan pertahankan data Neon. Ulangi smoke test dan gunakan rekaman cadangan untuk presentasi bila jadwalnya sudah tetap.
+
+## Preflight hosting tim
+
+Pemeriksaan ini menyiapkan staging dengan data simulasi. Status checklist publik tidak berubah sampai ada hasil dari hosting tim.
+
+| Pemeriksaan | Bukti |
+| --- | --- |
+| Build frontend | Build Netlify menolak environment tanpa URL HTTPS layanan. Build lengkap dan typecheck lulus dengan URL contoh. |
+| Build backend | Blueprint Render mengunci kedua layanan pada branch develop. Instalasi build Express menyertakan devDependencies untuk compiler. |
+| Streamlit | Entrypoint tetap dashboard/app.py. Manifest dependensi langsung kini berada di samping entrypoint. |
+| Token antar-layanan | Respons upstream 401/403 dipetakan sebagai gangguan konfigurasi. Tes PostgreSQL memastikan sesi pelanggan tetap dapat menerima jawaban cadangan. |
+| Provider | Tes FastAPI memeriksa ID API DeepSeek yang aktif, kompatibilitas alias lama, dan mode thinking. Tes memakai respons tiruan. Verifikasi live memerlukan kunci environment, pemilihan model yang cocok, dan draf pengumuman yang berhasil lewat provider. |
+| F1 macro | Model runtime 0,6384 dengan recall keluhan 0,95 pada 104 pesan simulasi. Eksperimen Logistic Regression berbobot char 2 dan word 1, C=5, dipilih dari Group CV empat fold pada 415 pesan latih. F1 validasi 0,7089 dan F1 hold-out 0,6703. Recall keluhan turun menjadi 0,50, sehingga kandidat tidak dipromosikan. Target 0,80 masih terbuka. |
+| Checklist | A7, A8, A31, C7, C9, C18 tetap menunggu bukti. Status kriteria lokal yang sudah lulus tetap dipertahankan. |
+
+Pilih branch develop di Netlify dan Streamlit. Gunakan proyek Neon demo terpisah dan set environment sebagaimana tertulis dalam panduan. Uji publik minimal mencatat SHA, URL, tanggal, perangkat, jaringan, dan hasil. Untuk Gemini 2.5, Google mendokumentasikan pengalihan ke model pengganti. Catat model yang dijawab provider saat smoke test karena hasil dan tarif dapat mengikuti model pengganti.

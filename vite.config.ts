@@ -10,6 +10,15 @@ const apiProxy = {
   },
 }
 
+if (process.env.NETLIFY === 'true') {
+  for (const name of ['VITE_API_BASE_URL', 'VITE_ANALYTICS_URL']) {
+    const url = URL.parse(process.env[name] || '')
+    if (!url || url.protocol !== 'https:' || url.username || url.password) {
+      throw new Error(`${name} wajib berisi URL HTTPS publik saat build Netlify.`)
+    }
+  }
+}
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {

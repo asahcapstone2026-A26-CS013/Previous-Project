@@ -190,8 +190,8 @@ test('PostgreSQL orders, queue, and AI fallback preserve access and side effects
   assert.deepEqual(notified.rows.map((row) => row.user_id), staff.rows.map((row) => row.id))
 
   chatStatus = 401
-  const rejected = await chat('harga tongkol', 401)
-  assert.equal(rejected.message, 'Layanan uji')
+  const tokenMismatch = await chat('harga tongkol')
+  assert.match(tokenMismatch.data.reply.content, /Tongkol/)
   assert.equal(chatCalls, 5)
 
   await post('/announcements/draft', {}, 403, customer.token)

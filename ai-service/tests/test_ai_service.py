@@ -164,7 +164,11 @@ def test_llm_client_supports_both_gemini_and_deepseek(monkeypatch) -> None:
         )
     )
     assert deepseek_reply == "Jawaban DeepSeek"
-    assert captured[1][1]["json"]["model"] == "deepseek-chat"
+    assert captured[1][1]["json"]["model"] == "deepseek-flash"
+    assert captured[1][1]["json"]["thinking"] == {"type": "disabled"}
+    client = LlmClient()
+    assert client.resolve_model("deepseek", "deepseek-chat") == "deepseek-flash"
+    assert client.resolve_model("deepseek", "deepseek-reasoner") == "deepseek-v4-pro"
 
     # Pastikan API key Gemini (AIza...) tidak dikirim ke DeepSeek jika tidak ada key DeepSeek
     monkeypatch.setattr(app_settings, "deepseek_api_key", "")

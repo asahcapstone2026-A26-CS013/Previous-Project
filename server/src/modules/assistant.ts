@@ -238,13 +238,14 @@ async function callDirectLlm(
       return text || null
     }
 
-    const model = settings.model === 'deepseek-v4-pro' ? 'deepseek-reasoner' : settings.model === 'deepseek-flash' ? 'deepseek-chat' : settings.model
+    const model = settings.model === 'deepseek-reasoner' ? 'deepseek-v4-pro' : settings.model === 'deepseek-chat' ? 'deepseek-flash' : settings.model
     const res = await fetch(process.env.AI_API_URL || 'https://api.deepseek.com/chat/completions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
       body: JSON.stringify({
         model,
         messages: [{ role: 'system', content: systemPrompt }, ...recent, { role: 'user', content: userMessage }],
+        thinking: { type: 'disabled' },
         temperature: 0.3,
         max_tokens: 600,
       }),
@@ -360,6 +361,9 @@ export async function callAiService<T>(
     const data = (await response.json().catch(() => ({}))) as Record<string, unknown>
     controller.signal.throwIfAborted()
     if (!response.ok) {
+      if (response.status === 401 || response.status === 403) {
+        throw new HttpError(502, 'Konfigurasi layanan AI perlu diperiksa oleh admin.')
+      }
       const msg = typeof data.message === 'string' && data.message ? data.message : 'Layanan AI sedang bermasalah. Coba lagi nanti.'
       throw new HttpError(response.status >= 400 && response.status < 600 ? response.status : 502, msg)
     }

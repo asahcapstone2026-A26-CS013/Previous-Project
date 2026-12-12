@@ -4,8 +4,8 @@ from app.config import settings
 from app.schemas import ProviderName
 
 DEEPSEEK_MODEL_ALIASES: dict[str, str] = {
-    "deepseek-flash": "deepseek-chat",
-    "deepseek-v4-pro": "deepseek-reasoner",
+    "deepseek-chat": "deepseek-flash",
+    "deepseek-reasoner": "deepseek-v4-pro",
 }
 
 
@@ -25,7 +25,7 @@ class LlmClient:
         clean = (model or "").strip()
         if provider == "deepseek":
             if not clean or clean.startswith("gemini"):
-                return "deepseek-chat"
+                return "deepseek-flash"
             return DEEPSEEK_MODEL_ALIASES.get(clean, clean)
         if not clean or clean.startswith("deepseek"):
             return settings.default_llm_model or "gemini-2.5-flash"
@@ -70,7 +70,7 @@ class LlmClient:
 
         if resolved_provider == "gemini":
             return await self._call_gemini(resolved_model, resolved_key, system_prompt, messages, thinking)
-        return await self._call_deepseek(resolved_model, resolved_key, system_prompt, messages, thinking)
+        return await self._call_deepseek(resolved_model, resolved_key, system_prompt, messages, thinking or model == "deepseek-reasoner")
 
     async def _call_gemini(
         self,
@@ -122,13 +122,13 @@ class LlmClient:
         messages: list[dict[str, str]],
         thinking: bool,
     ) -> str:
-        target_model = "deepseek-reasoner" if (thinking and model == "deepseek-chat") else model
         payload: dict[str, object] = {
-            "model": target_model,
+            "model": model,
+            "thinking": {"type": "enabled" if thinking else "disabled"},
             "messages": [{"role": "system", "content": system_prompt}, *messages],
             "stream": False,
         }
-        if target_model != "deepseek-reasoner":
+        if not thinking:
             payload["temperature"] = 0.3
 
         try:

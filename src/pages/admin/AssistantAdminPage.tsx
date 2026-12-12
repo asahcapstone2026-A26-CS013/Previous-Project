@@ -27,14 +27,14 @@ const PROVIDER_MODELS: Record<'gemini' | 'deepseek', { value: string; label: str
     { value: 'gemini-2.5-pro', label: 'gemini-2.5-pro (Penalaran mendalam)' },
   ],
   deepseek: [
-    { value: 'deepseek-chat', label: 'deepseek-chat (Cepat & hemat)' },
-    { value: 'deepseek-reasoner', label: 'deepseek-reasoner (Penalaran mendalam)' },
+    { value: 'deepseek-flash', label: 'deepseek-flash (Cepat & hemat)' },
+    { value: 'deepseek-v4-pro', label: 'deepseek-v4-pro (Model Pro)' },
   ],
 }
 
 function normalizeModelForUI(model: string): { provider: 'gemini' | 'deepseek'; model: string } {
   if (model.startsWith('deepseek')) {
-    const mapped = model === 'deepseek-flash' ? 'deepseek-chat' : model === 'deepseek-v4-pro' ? 'deepseek-reasoner' : model
+    const mapped = model === 'deepseek-chat' ? 'deepseek-flash' : model === 'deepseek-reasoner' ? 'deepseek-v4-pro' : model
     return { provider: 'deepseek', model: mapped }
   }
   return { provider: 'gemini', model: model || 'gemini-2.5-flash' }
