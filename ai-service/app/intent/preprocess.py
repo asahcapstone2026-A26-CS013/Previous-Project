@@ -51,6 +51,12 @@ SLANG_MAP: dict[str, str] = {
     "ya": "",
     "kak": "",
     "min": "admin",
+    "sy": "saya",
+    "gue": "saya",
+    "gua": "saya",
+    "gw": "saya",
+    "tlong": "tolong",
+    "tlg": "tolong",
 }
 
 _URL_RE = re.compile(r"https?://\S+|www\.\S+")
