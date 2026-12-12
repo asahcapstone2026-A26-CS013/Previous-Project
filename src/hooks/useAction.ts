@@ -4,6 +4,7 @@ import { useToast } from '../context/ToastContext'
 export interface ActionResult<T> {
   ok: boolean
   value?: T
+  error?: string
 }
 
 /** Membungkus aksi async: menampilkan status proses, notifikasi berhasil, dan pesan galat. */
@@ -19,8 +20,9 @@ export function useAction() {
         if (successMessage) toast.success(successMessage)
         return { ok: true, value }
       } catch (failure) {
-        toast.error((failure as Error).message)
-        return { ok: false }
+        const message = (failure as Error).message || 'Terjadi kesalahan.'
+        toast.error(message)
+        return { ok: false, error: message }
       } finally {
         setBusy(false)
       }

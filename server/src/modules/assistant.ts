@@ -169,6 +169,170 @@ async function buildLiveContext(pool: Pool, catalog: CatalogService, queue: Queu
   }
 }
 
+function routeForIntent(intent: Intent): RouteName {
+  if (intent === 'produk_harga' || intent === 'jadwal_lokasi') return 'rag'
+  if (intent === 'antrean_pemesanan') return 'sop'
+  if (intent === 'keluhan') return 'escalate'
+  return 'ood'
+}
+
+type LiveContext = Awaited<ReturnType<typeof buildLiveContext>>
+
+function formatLiveContextSummary(ctx: LiveContext): string {
+  const fishLines = ctx.fishes.length
+    ? ctx.fishes.map((f) => `- ${f.name}: Rp${f.price.toLocaleString('id-ID')}/kg (stok ${f.stock} kg)`).join('\n')
+    : '- Belum ada data ikan aktif.'
+  const voyageLines = ctx.voyages.length
+    ? ctx.voyages.map((v) => `- ${v.name} (${v.status}), estimasi tiba ${v.arrival_at}, muatan ${v.estimated_tons} ton`).join('\n')
+    : '- Belum ada jadwal kapal aktif.'
+  return [
+    `Usaha: ${ctx.business.name} | Alamat: ${ctx.business.address} | Telp: ${ctx.business.phone}`,
+    `Status antrean saat ini: ${ctx.queue_open ? 'BUKA' : 'TUTUP'}`,
+    `Katalog ikan aktif:\n${fishLines}`,
+    `Jadwal kapal:\n${voyageLines}`,
+  ].join('\n\n')
+}
+
+async function callDirectLlm(
+  settings: AssistantSettings,
+  systemPrompt: string,
+  history: ChatRecord[],
+  userMessage: string,
+): Promise<string | null> {
+  const provider = resolveProviderFromModel(settings.model)
+  const rawKey = (settings.apiKey || '').trim()
+  const key =
+    provider === 'deepseek'
+      ? (rawKey && !rawKey.startsWith('AIza') ? rawKey : (process.env.DEEPSEEK_API_KEY || '').trim())
+      : (rawKey && !rawKey.startsWith('sk-') ? rawKey : (process.env.GEMINI_API_KEY || '').trim())
+  if (!key) return null
+
+  const recent = history.slice(-8).map((m) => ({ role: m.role, content: m.content }))
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 25_000)
+
+  try {
+    if (provider === 'gemini') {
+      const model = settings.model.startsWith('gemini') ? settings.model : 'gemini-2.5-flash'
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`
+      const contents = [
+        ...recent.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+        { role: 'user', parts: [{ text: userMessage }] },
+      ]
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemPrompt }] },
+          contents,
+          generationConfig: { temperature: 0.3, maxOutputTokens: 600 },
+        }),
+        signal: controller.signal,
+      })
+      if (!res.ok) return null
+      const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] }
+      const parts = data.candidates?.[0]?.content?.parts || []
+      const text = parts.filter((p) => !p.thought).map((p) => p.text || '').join('').trim()
+      return text || null
+    }
+
+    const model = settings.model === 'deepseek-v4-pro' ? 'deepseek-reasoner' : settings.model === 'deepseek-flash' ? 'deepseek-chat' : settings.model
+    const res = await fetch(process.env.AI_API_URL || 'https://api.deepseek.com/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+      body: JSON.stringify({
+        model,
+        messages: [{ role: 'system', content: systemPrompt }, ...recent, { role: 'user', content: userMessage }],
+        temperature: 0.3,
+        max_tokens: 600,
+      }),
+      signal: controller.signal,
+    })
+    if (!res.ok) return null
+    const data = (await res.json()) as { choices?: { message?: { content?: string } }[] }
+    const text = data.choices?.[0]?.message?.content?.trim()
+    return text || null
+  } catch {
+    return null
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+function buildDeterministicFallbackReply(intent: Intent, ctx: LiveContext): string {
+  if (intent === 'produk_harga') {
+    const list = ctx.fishes.length
+      ? ctx.fishes.map((f) => `• ${f.name}: Rp${f.price.toLocaleString('id-ID')}/kg (stok ${f.stock} kg)`).join('\n')
+      : 'Saat ini belum ada data ikan aktif di katalog.'
+    return `Berikut daftar ikan segar & stok saat ini di ${ctx.business.name}:\n${list}\n\nSilakan buka menu Katalog untuk melakukan pre-order.`
+  }
+  if (intent === 'jadwal_lokasi') {
+    const voyages = ctx.voyages.length
+      ? ctx.voyages.map((v) => `• ${v.name} (${v.status}) — estimasi tiba ${v.arrival_at}`).join('\n')
+      : 'Belum ada jadwal kapal yang terdaftar saat ini.'
+    return `Lokasi kami berada di ${ctx.business.address} (Telp: ${ctx.business.phone}).\n\nJadwal kapal:\n${voyages}`
+  }
+  if (intent === 'antrean_pemesanan') {
+    const status = ctx.queue_open ? 'sedang BUKA' : 'sedang TUTUP'
+    return `Sesi antrean dermaga saat ini ${status}. Anda dapat mengambil nomor antrean di menu Antrean, atau memesan ikan lebih dulu melalui menu Katalog (Pre-order).`
+  }
+  if (intent === 'keluhan') {
+    return `Mohon maaf atas ketidaknyamanan Anda. Keluhan Anda telah kami teruskan ke admin ${ctx.business.name}. Anda juga dapat menghubungi kami langsung di ${ctx.business.phone}.`
+  }
+  return `Maaf, saya hanya dapat membantu pertanyaan seputar ikan segar, harga, stok, jadwal kapal, antrean, atau pemesanan di ${ctx.business.name}. Ada yang bisa saya bantu terkait layanan kami?`
+}
+
+async function fallbackChatReply(
+  message: string,
+  history: ChatRecord[],
+  liveContext: LiveContext,
+  settings: AssistantSettings,
+): Promise<{
+  reply: string
+  intent: Intent
+  confidence: number
+  route: RouteName
+  citations: { source: string; section: string; score: number }[]
+  escalate_to_admin: boolean
+  complaint_summary: string | null
+}> {
+  const intent = classifyIntent(message)
+  const route = routeForIntent(intent)
+
+  if (route === 'ood') {
+    return {
+      reply: buildDeterministicFallbackReply('luar_konteks', liveContext),
+      intent,
+      confidence: 0.7,
+      route,
+      citations: [],
+      escalate_to_admin: false,
+      complaint_summary: null,
+    }
+  }
+
+  const systemPrompt = [
+    `Kamu adalah ${settings.name}, asisten pelanggan untuk ${liveContext.business.name}.`,
+    settings.instruction,
+    'Jawab hanya berdasarkan data nyata berikut (jangan mengarang harga atau stok):',
+    formatLiveContextSummary(liveContext),
+  ].join('\n\n')
+
+  const llmReply = await callDirectLlm(settings, systemPrompt, history, message)
+  const reply = llmReply || buildDeterministicFallbackReply(intent, liveContext)
+  const isComplaint = route === 'escalate'
+
+  return {
+    reply,
+    intent,
+    confidence: 0.75,
+    route,
+    citations: [],
+    escalate_to_admin: isComplaint,
+    complaint_summary: isComplaint ? `Keluhan pelanggan: ${message.trim()}` : null,
+  }
+}
+
 export async function callAiService<T>(
   aiServiceUrl: string,
   aiServiceToken: string,
@@ -268,7 +432,7 @@ export function assistantRoutes(
       [next.name, next.avatar, next.greeting, next.instruction, next.apiKey, next.model, next.thinking, next.enabled],
     )
     const { apiKey: savedKey, ...settings } = next
-    res.json({ data: { ...settings, hasKey: Boolean(savedKey), keyHint: maskKey(savedKey) } })
+    res.json({ data: { ...settings, provider: resolveProviderFromModel(settings.model), hasKey: Boolean(savedKey), keyHint: maskKey(savedKey) } })
   })
 
   router.delete('/assistant/settings/key', guards.authenticated(), manage, async (_req, res) => {
@@ -290,7 +454,7 @@ export function assistantRoutes(
       loadHistory(pool, user.id),
     ])
 
-    const aiResponse = await callAiService<{
+    let aiResponse: {
       reply: string
       intent: Intent
       confidence: number
@@ -298,19 +462,28 @@ export function assistantRoutes(
       citations: { source: string; section: string; score: number }[]
       escalate_to_admin: boolean
       complaint_summary: string | null
-    }>(aiServiceUrl, aiServiceToken, '/api/v1/chat', {
-      message: input.message,
-      history: past.slice(-8).map((item) => ({ role: item.role, content: item.content })),
-      live_context: liveContext,
-      settings: {
-        name: settings.name,
-        instruction: settings.instruction,
-        provider: settings.model.startsWith('deepseek') ? 'deepseek' : 'gemini',
-        model: settings.model,
-        api_key: settings.apiKey,
-        thinking: settings.thinking,
-      },
-    })
+    }
+
+    try {
+      aiResponse = await callAiService<typeof aiResponse>(aiServiceUrl, aiServiceToken, '/api/v1/chat', {
+        message: input.message,
+        history: past.slice(-8).map((item) => ({ role: item.role, content: item.content })),
+        live_context: liveContext,
+        settings: {
+          name: settings.name,
+          instruction: settings.instruction,
+          provider: resolveProviderFromModel(settings.model),
+          model: settings.model,
+          api_key: settings.apiKey,
+          thinking: settings.thinking,
+        },
+      })
+    } catch (error) {
+      if (!(error instanceof HttpError) || (error.status !== 502 && error.status !== 504)) {
+        throw error
+      }
+      aiResponse = await fallbackChatReply(input.message, past, liveContext, settings)
+    }
 
     if (aiResponse.escalate_to_admin) {
       await escalateComplaintToAdmins(deps, user.username, aiResponse.complaint_summary || input.message)

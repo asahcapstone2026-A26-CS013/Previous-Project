@@ -1,0 +1,105 @@
+id,text,intent,template_id,noise,source,split
+MSG0006,estimasi giliran sy berapa menit lagi,antrean_pemesanan,ant_25,slang,dummy,test
+MSG0010,bawal kosong ya?,produk_harga,pro_30,none,dummy,test
+MSG0020,info harga hp baru dong,luar_konteks,lua_08,none,dummy,test
+MSG0024,tlong pesankan ojek online,luar_konteks,lua_20,typo,dummy,test
+MSG0027,dermaga buka smpai jam berapa,jadwal_lokasi,jad_08,typo,dummy,test
+MSG0060,aplikasinya error terus waktu ambil nomor,keluhan,kel_06,none,dummy,test
+MSG0062,kamu robot atau manusia,luar_konteks,lua_06,none,dummy,test
+MSG0068,ukuran tongkol nya besar besar atau kecil?,produk_harga,pro_12,none,dummy,test
+MSG0069,"timbangannya kurang, gue pesan 2 kg dapatnya tidak sampai",keluhan,kel_02,slang,dummy,test
+MSG0070,"selamat pagi, gue mau protes soal antrean tadi pagi",keluhan,kel_17,slang,dummy,test
+MSG0071,katalog ikannya bisa dilihat dimana,produk_harga,pro_32,slang,dummy,test
+MSG0074,minta daftar harga ikan dong,produk_harga,pro_10,none,dummy,test
+MSG0081,pesanan sy sudah dikonfirmasi blm,antrean_pemesanan,ant_09,slang,dummy,test
+MSG0087,sy mau order tongkol 100 kg,antrean_pemesanan,ant_14,slang,dummy,test
+MSG0099,harga selar naik tidak sore ini?,produk_harga,pro_09,none,dummy,test
+MSG0115,mau batalkan pesaan bisa,antrean_pemesanan,ant_10,typo,dummy,test
+MSG0119,terjemahkan kalimat ini ke bahasa inggris,luar_konteks,lua_11,none,dummy,test
+MSG0129,berapa hasil 125 dikali 8,luar_konteks,lua_12,none,dummy,test
+MSG0132,estimasi giliran saya berapa menit lagi,antrean_pemesanan,ant_25,none,dummy,test
+MSG0139,dermaga nya yang di jalan mana ya,jadwal_lokasi,jad_33,none,dummy,test
+MSG0145,antrean saya diserobot orang lain,keluhan,kel_03,none,dummy,test
+MSG0147,pesanan saya dari kemarin belum dikonfirmasi juga,keluhan,kel_05,none,dummy,test
+MSG0148,toong pesankan ojek online,luar_konteks,lua_20,typo,dummy,test
+MSG0164,"gue dari luar kota, patokan lokasinya apa",jadwal_lokasi,jad_23,slang,dummy,test
+MSG0172,stok bawal masih ada?,produk_harga,pro_03,none,dummy,test
+MSG0179,pesanan aku udah dikonfirmasi blm,antrean_pemesanan,ant_09,slang,dummy,test
+MSG0181,bisa datang maam hari,jadwal_lokasi,jad_25,typo,dummy,test
+MSG0182,ikan yang cocok untuk dijual lagi di pasar apa ya,produk_harga,pro_25,none,dummy,test
+MSG0186,stok cakalang masih ada?,produk_harga,pro_03,none,dummy,test
+MSG0200,dermaga nya yg di jalan mana ya,jadwal_lokasi,jad_33,slang,dummy,test
+MSG0203,hari senin libur tidak?,jadwal_lokasi,jad_19,none,dummy,test
+MSG0206,bisa pesan tenggiri 20 kilo dari ruma,antrean_pemesanan,ant_04,typo,dummy,test
+MSG0214,"saya dari luar kota, patokan lokasinya apa",jadwal_lokasi,jad_23,none,dummy,test
+MSG0216,hari rabu libur tidak?,jadwal_lokasi,jad_19,none,dummy,test
+MSG0220,"timbangannya kurang, gue pesan 10 kg dapatnya gak sampai",keluhan,kel_02,slang,dummy,test
+MSG0225,pak cara ambil nomor antrean bagaimana?,antrean_pemesanan,ant_01,none,dummy,test
+MSG0233,saya mau order tenggiri 100 kg,antrean_pemesanan,ant_14,none,dummy,test
+MSG0239,sy mau order cakalang 20 kilo,antrean_pemesanan,ant_14,slang,dummy,test
+MSG0242,"selamat pagi, ini bagaimana, pesanan saya diambil orang lain",keluhan,kel_29,none,dummy,test
+MSG0244,total stok minggu ini berapa ton,produk_harga,pro_27,none,dummy,test
+MSG0251,kapalnya sudah merapat belum,jadwal_lokasi,jad_12,none,dummy,test
+MSG0254,cara memancing di sungai yg benar,luar_konteks,lua_29,slang,dummy,test
+MSG0261,bisa datang malam hari?,jadwal_lokasi,jad_25,none,dummy,test
+MSG0264,estimasi giliran saya brp menit lagi,antrean_pemesanan,ant_25,slang,dummy,test
+MSG0267,info harga bbm dong,luar_konteks,lua_08,none,dummy,test
+MSG0271,saya mau order tongkol 100 kg,antrean_pemesanan,ant_14,none,dummy,test
+MSG0279,harga kembung naik tidak besok?,produk_harga,pro_09,none,dummy,test
+MSG0284,"saya dirugikan, pesanan dobel tercatat",keluhan,kel_24,none,dummy,test
+MSG0286,"bang ini bagaimana, pesanan saya diambil orang lain",keluhan,kel_29,none,dummy,test
+MSG0300,"min ini bagaimana, pesanan saya diambil orang lain",keluhan,kel_29,none,dummy,test
+MSG0312,hotel murah dekat pelabuhan dmn,luar_konteks,lua_18,slang,dummy,test
+MSG0314,hotel murah dekt pelabuhan di mana,luar_konteks,lua_18,typo,dummy,test
+MSG0316,hotel murah dekat pelabuhan dimana,luar_konteks,lua_18,slang,dummy,test
+MSG0322,dermaga buka sampai jam berapa,jadwal_lokasi,jad_08,none,dummy,test
+MSG0333,"pak ini bagaimana, pesanan saya diambil orang lain",keluhan,kel_29,none,dummy,test
+MSG0334,katalog ikannya bisa dilihat di mana,produk_harga,pro_32,none,dummy,test
+MSG0336,kapalnya sudah meraat belum,jadwal_lokasi,jad_12,typo,dummy,test
+MSG0344,hari senin libur tdak,jadwal_lokasi,jad_19,typo,dummy,test
+MSG0359,mau batalkan pesanan bisa?,antrean_pemesanan,ant_10,none,dummy,test
+MSG0360,harga selar naik tidak skrg?,produk_harga,pro_09,slang,dummy,test
+MSG0364,hari jumat libur gak?,jadwal_lokasi,jad_19,slang,dummy,test
+MSG0367,"sy dari luar kota, patokan lokasinya apa?",jadwal_lokasi,jad_23,slang,dummy,test
+MSG0376,hari minggu libur tiak,jadwal_lokasi,jad_19,typo,dummy,test
+MSG0384,jam berapa sekarang di london,luar_konteks,lua_26,none,dummy,test
+MSG0401,info film bioskop terbaru dong,luar_konteks,lua_08,none,dummy,test
+MSG0405,harga cakalang naik tidak sore ini,produk_harga,pro_09,typo,dummy,test
+MSG0408,kamu robt atau manusia,luar_konteks,lua_06,typo,dummy,test
+MSG0413,ukuran tenggiri nya besar besar atau kecil?,produk_harga,pro_12,none,dummy,test
+MSG0429,hari rabu libur ga?,jadwal_lokasi,jad_19,slang,dummy,test
+MSG0430,total stok sore ini berapa ton,produk_harga,pro_27,none,dummy,test
+MSG0431,"timbangannya kurang, aku pesan setengah kwintal dapatnya nggak sampai",keluhan,kel_02,slang,dummy,test
+MSG0437,saya mau order cakalang setngah kwintal,antrean_pemesanan,ant_14,typo,dummy,test
+MSG0439,jam berapa skrg di london,luar_konteks,lua_26,slang,dummy,test
+MSG0444,cara ambil nomor antrean bagaimana? !,antrean_pemesanan,ant_01,none,dummy,test
+MSG0473,bang saya mau protes soal antrean tadi pagi,keluhan,kel_17,none,dummy,test
+MSG0485,"timbangannya kurang, sy pesan 5 kg dapatnya tdk sampai",keluhan,kel_02,slang,dummy,test
+MSG0486,bisa pesan cakalang 50 kg dari rumah?,antrean_pemesanan,ant_04,none,dummy,test
+MSG0504,cara memancing di sungai yang benar,luar_konteks,lua_29,none,dummy,test
+MSG0505,bisa pesan tenggiri 10 kg dari rumah?,antrean_pemesanan,ant_04,none,dummy,test
+MSG0513,harga kembung naik nggak pagi ini?,produk_harga,pro_09,slang,dummy,test
+MSG0562,bisa pesan layang setengah kwintal dari rumah?,antrean_pemesanan,ant_04,none,dummy,test
+MSG0572,harga tongkol naik tidak sore ini?,produk_harga,pro_09,none,dummy,test
+MSG0574,stok kembung masih ada?,produk_harga,pro_03,none,dummy,test
+MSG0587,saya mau order bwal 5 kg,antrean_pemesanan,ant_14,typo,dummy,test
+MSG0597,tolong pesankan ojek online,luar_konteks,lua_20,none,dummy,test
+MSG0600,"min ini gimana, pesanan saya diambil orang lain",keluhan,kel_29,slang,dummy,test
+MSG0601,bisa pesan cakalang 100 kg dari rumah?,antrean_pemesanan,ant_04,none,dummy,test
+MSG0626,cara memncing di sungai yang benar,luar_konteks,lua_29,typo,dummy,test
+MSG0635,pesanan saya sudah dikonfirmasi belum,antrean_pemesanan,ant_09,none,dummy,test
+MSG0636,pak kembung kosong ya?,produk_harga,pro_30,none,dummy,test
+MSG0643,"sy dirugikan, pesanan dobel tercatat",keluhan,kel_24,slang,dummy,test
+MSG0656,sy mau protes soal antrean tadi pagi?,keluhan,kel_17,slang,dummy,test
+MSG0676,psanan saya sudah dikonfirmasi belum,antrean_pemesanan,ant_09,typo,dummy,test
+MSG0678,info skor bola semalam dong,luar_konteks,lua_08,none,dummy,test
+MSG0682,bang tongkol kosong ya?,produk_harga,pro_30,none,dummy,test
+MSG0692,harga cakalang naik gak sore ini?,produk_harga,pro_09,slang,dummy,test
+MSG0699,antrean sy diserobot orang lain,keluhan,kel_03,slang,dummy,test
+MSG0710,ukuran layang nya besar besar atau kecil?,produk_harga,pro_12,none,dummy,test
+MSG0714,ukuran kemung nya besar besar atau kecil,produk_harga,pro_12,typo,dummy,test
+MSG0719,hari minggu libur tdk?,jadwal_lokasi,jad_19,slang,dummy,test
+MSG0735,bisa pesan cakalang 20 kilo dari rumah?,antrean_pemesanan,ant_04,none,dummy,test
+MSG0736,pesanan sy dari kmrn blm dikonfirmasi juga,keluhan,kel_05,slang,dummy,test
+MSG0743,"timbangannya kurang, saya pesan setengah kwintal dapatnya tidak sampai",keluhan,kel_02,none,dummy,test
+MSG0749,harga tongkol naik ga besok?,produk_harga,pro_09,slang,dummy,test
