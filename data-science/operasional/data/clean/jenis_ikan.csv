@@ -1,0 +1,8 @@
+id,nama,satuan,aktif
+IK01,tongkol,kg,True
+IK02,cakalang,kg,True
+IK03,layang,kg,True
+IK04,kembung,kg,True
+IK05,selar,kg,True
+IK06,tenggiri,kg,True
+IK07,bawal,kg,True
