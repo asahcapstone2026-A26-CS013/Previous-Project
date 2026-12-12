@@ -1,4 +1,6 @@
-# Laporan evaluasi model intent
+# Eksperimen kandidat intent pada 104 pesan
+
+Laporan ini merekam satu eksperimen pelatihan kandidat. Skor 0,6239 di bawah adalah skor estimator hasil eksperimen ini. Untuk artefak yang dilayani aplikasi dan normalisasi runtime, lihat [evaluasi runtime](../README.md#evaluasi-terbaru-104-pesan-uji-simulasi), dengan F1 macro 0,6384 pada 104 pesan simulasi. Eksperimen bootstrap 36 pesan juga dicatat terpisah di README.
 
 Data: 415 train, 104 test. Semua data bersumber dari data dummy berlabel.
 

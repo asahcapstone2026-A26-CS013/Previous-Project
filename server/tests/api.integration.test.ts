@@ -176,6 +176,10 @@ test('PostgreSQL orders, queue, and AI fallback preserve access and side effects
   assert.match(fallback.data.reply.content, /Tongkol/)
   assert.equal(fallback.data.citations.length, 0)
 
+  chatStatus = 503
+  const unconfigured = await chat('harga tongkol')
+  assert.match(unconfigured.data.reply.content, /Tongkol/)
+
   chatStatus = 504
   const complaint = await chat('Saya mau komplain')
   assert.equal(complaint.data.escalateToAdmin, true)
@@ -188,7 +192,7 @@ test('PostgreSQL orders, queue, and AI fallback preserve access and side effects
   chatStatus = 401
   const rejected = await chat('harga tongkol', 401)
   assert.equal(rejected.message, 'Layanan uji')
-  assert.equal(chatCalls, 4)
+  assert.equal(chatCalls, 5)
 
   await post('/announcements/draft', {}, 403, customer.token)
   const draft = await post('/announcements/draft', {}, 200, admin.token)

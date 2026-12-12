@@ -486,7 +486,7 @@ export function assistantRoutes(
         },
       }, Math.min(35_000, Math.floor(deadline - performance.now())))
     } catch (error) {
-      if (!(error instanceof HttpError) || (error.status !== 502 && error.status !== 504)) {
+      if (!(error instanceof HttpError) || ![502, 503, 504].includes(error.status)) {
         throw error
       }
       aiResponse = await fallbackChatReply(input.message, past, liveContext, settings, deadline)
