@@ -17,6 +17,7 @@ async function main() {
       const seeded = await seedDatabase(pool)
       console.log(seeded ? 'Data awal berhasil dimasukkan.' : 'Data awal sudah tersedia (dilewati).')
     } else if (command === 'reset') {
+      if (process.env.NODE_ENV === 'production') throw new Error('Reset database dibatasi untuk pengembangan lokal.')
       await resetDatabase(pool)
       const applied = await runMigrations(pool)
       await seedDatabase(pool)

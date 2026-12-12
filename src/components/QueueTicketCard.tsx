@@ -39,7 +39,7 @@ export function QueueTicketCard(props: { state: QueueState }) {
               <div className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3">
                 <Clock className="size-5 text-teal-300" />
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-white/60">Estimasi tunggu</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-white/60">{mine.estimateSource === 'model' ? 'Prediksi waktu tunggu' : 'Estimasi sederhana'}</p>
                   <p className="font-display text-xl font-semibold">{mine.estimateMinutes > 0 ? '± ' + mine.estimateMinutes + ' menit' : 'Segera'}</p>
                 </div>
               </div>

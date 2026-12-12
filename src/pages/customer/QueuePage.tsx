@@ -7,7 +7,7 @@ import { QueueTicketCard } from '../../components/QueueTicketCard'
 import { useAction } from '../../hooks/useAction'
 import { useLoad } from '../../hooks/useLoad'
 import { queueService } from '../../services'
-import { POLL_INTERVAL_MS } from '../../config/api'
+import { QUEUE_POLL_INTERVAL_MS } from '../../config/api'
 import type { QueueState } from '../../types'
 
 export function hasActiveTicket(state: QueueState): boolean {
@@ -16,7 +16,7 @@ export function hasActiveTicket(state: QueueState): boolean {
 }
 
 export function QueuePage() {
-  const queue = useLoad(queueService.state, [], POLL_INTERVAL_MS)
+  const queue = useLoad(queueService.state, [], QUEUE_POLL_INTERVAL_MS)
   const { busy, run } = useAction()
   const [confirmOpen, setConfirmOpen] = useState(false)
 

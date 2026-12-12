@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import type { Pool } from 'pg'
+import { callAiService } from './assistant.js'
 import type { Deps } from '../core/deps.js'
 import { badRequest, conflict, notFound } from '../core/errors.js'
 import { requireUser } from '../core/guards.js'
@@ -33,6 +34,7 @@ export interface Ticket {
   finishedAt: string
   position: number
   estimateMinutes: number
+  estimateSource?: 'model' | 'formula'
 }
 
 const DEFAULT_SERVICE_MINUTES = 4
@@ -178,7 +180,7 @@ export class QueueService {
     return { session, tickets, averageMinutes: average }
   }
 
-  async snapshotFor(user: UserRecord) {
+  async snapshotFor(user: UserRecord, aiUrl = '', aiToken = '') {
     const session = await this.activeSession()
     if (!session) {
       return {
@@ -196,6 +198,25 @@ export class QueueService {
     const lastCalled = called.length ? called[called.length - 1].number : 0
     const mineList = all.filter((t) => t.userId === user.id)
     const mine = mineList.length ? this.describe(mineList[mineList.length - 1], all, average) : null
+    if (mine?.status === 'menunggu') {
+      mine.estimateSource = 'formula'
+      if (aiUrl && aiToken) {
+        try {
+          const prediction = await callAiService<{ estimate_minutes: number }>(aiUrl, aiToken, '/api/v1/queue/estimate', {
+            waiting_ahead: all.filter((t) => t.number < mine.number && t.status === 'menunggu').length,
+            called_ahead: called.filter((t) => t.number < mine.number).length,
+            recent_service_minutes: average,
+            minutes_since_open: Math.max(0, (Date.now() - Date.parse(session.openedAt)) / 60_000),
+          }, 800)
+          if (Number.isSafeInteger(prediction.estimate_minutes) && prediction.estimate_minutes >= 0) {
+            mine.estimateMinutes = prediction.estimate_minutes
+            mine.estimateSource = 'model'
+          }
+        } catch {
+          // Keep the local estimate when the independent AI service is unavailable.
+        }
+      }
+    }
     const waiting = all.filter((t) => t.status === 'menunggu').length
 
     return {
@@ -358,13 +379,13 @@ const walkInSchema = {
   phone: text('Nomor telepon', { max: 20, required: false }),
 }
 
-export function queueRoutes(deps: Deps, queue: QueueService): Router {
+export function queueRoutes(deps: Deps, queue: QueueService, aiUrl: string, aiToken: string): Router {
   const router = Router()
   const { guards, notifier } = deps
   const manage = guards.permission('antrean')
 
   router.get('/queue/state', guards.authenticated(), async function (req, res) {
-    res.json({ data: await queue.snapshotFor(requireUser(req)) })
+    res.json({ data: await queue.snapshotFor(requireUser(req), aiUrl, aiToken) })
   })
 
   router.post('/queue/tickets', guards.authenticated(), async function (req, res) {

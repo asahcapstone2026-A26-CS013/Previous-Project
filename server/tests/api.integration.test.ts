@@ -99,7 +99,12 @@ test('PostgreSQL orders, queue, and AI fallback preserve access and side effects
   let chatStatus = 200
   let chatCalls = 0
   let draftCalls = 0
+  let estimateMinutes = 12
   t.mock.method(globalThis, 'fetch', async (url: string, options: RequestInit) => {
+    if (url === `${config.aiServiceUrl}/api/v1/queue/estimate`) {
+      assert.equal(new Headers(options.headers).get('X-Internal-Token'), config.aiServiceToken)
+      return Response.json({ estimate_minutes: estimateMinutes })
+    }
     if (url === `${config.aiServiceUrl}/api/v1/announcements/draft`) {
       draftCalls++
       return Response.json({ title: 'Jadwal kapal', message: 'Pelayaran Perdana segera tiba.' })
@@ -135,6 +140,20 @@ test('PostgreSQL orders, queue, and AI fallback preserve access and side effects
   await post('/queue/sessions/open', {}, 201, admin.token)
   const ticket = await post('/queue/tickets', {}, 201, customer.token)
   assert.ok(ticket.data.id)
+  const checkEstimate = async () => {
+    const response = await request(apiUrl + '/queue/state', { headers: { 'X-Session': customer.token } })
+    assert.equal(response.status, 200)
+    return (await response.json()).data.mine
+  }
+  assert.equal((await checkEstimate()).estimateMinutes, 12)
+  assert.equal((await checkEstimate()).estimateSource, 'model')
+  estimateMinutes = -1
+  assert.equal((await checkEstimate()).estimateSource, 'formula')
+  const concurrent = await Promise.all(Array.from({ length: 50 }, (_, index) =>
+    post('/queue/walkin', { name: `Walk-in ${index + 1}` }, 201, admin.token)))
+  assert.deepEqual(concurrent.map(({ data }) => data.number).sort((a, b) => a - b),
+    Array.from({ length: 50 }, (_, index) => ticket.data.number + index + 1))
+
   const { rows: [fish] } = await pool.query("SELECT id, stock FROM fishes WHERE name = 'Tongkol'")
   const order = await post('/orders', {
     payment: 'cod', delivery: 'dermaga', items: [{ fishId: fish.id, kg: 1 }],
@@ -142,6 +161,10 @@ test('PostgreSQL orders, queue, and AI fallback preserve access and side effects
   assert.equal(Number(order.data.total), 28000)
   const stock = await pool.query('SELECT stock FROM fishes WHERE id = $1', [fish.id])
   assert.equal(Number(stock.rows[0].stock), Number(fish.stock) - 1)
+  await post(`/orders/${order.data.id}/cancel`, {}, 200, customer.token)
+  const restored = await pool.query('SELECT stock FROM fishes WHERE id = $1', [fish.id])
+  assert.equal(Number(restored.rows[0].stock), Number(fish.stock))
+
 
   const chat = (message: string, status = 200) => post('/assistant/chat', { message }, status, customer.token)
   const fastApi = await chat('harga tongkol')

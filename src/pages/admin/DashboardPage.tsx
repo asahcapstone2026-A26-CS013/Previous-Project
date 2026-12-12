@@ -9,6 +9,7 @@ import { dateTime, rupiah, todayInput } from '../../utils/format'
 import { ORDER_STATUS } from '../../utils/labels'
 
 const LOW_STOCK_KG = 50
+const analyticsUrl = import.meta.env.VITE_ANALYTICS_URL
 
 export function DashboardPage() {
   const auth = useAuth()
@@ -67,6 +68,15 @@ export function DashboardPage() {
   return (
     <div>
       <PageHeader title={'Halo, ' + (auth.user ? auth.user.username : '')} />
+
+      {auth.can('laporan') && analyticsUrl ? (
+        <Card className="mb-4">
+          <a href={analyticsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-teal-700 hover:underline">
+            Analitik Operasional <ArrowRight className="size-4" />
+          </a>
+          <p className="mt-1 text-sm text-sea-600">Dasbor pelayaran, penjualan, dan antrean dengan data simulasi.</p>
+        </Card>
+      ) : null}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {canOrders ? <StatTile tone="coral" label="Pesanan baru" value={String(pending.length)} icon={<ClipboardList className="size-4" />} /> : null}

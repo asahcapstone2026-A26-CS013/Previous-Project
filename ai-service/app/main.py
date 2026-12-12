@@ -1,4 +1,9 @@
 import re
+from hmac import compare_digest
+
+import joblib
+import sklearn
+from pydantic import BaseModel, Field
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 from app.config import settings
@@ -19,9 +24,16 @@ from app.schemas import (
 _HAS_ALNUM_RE = re.compile(r"[\w]", flags=re.UNICODE)
 
 
+class QueueEstimateRequest(BaseModel):
+    waiting_ahead: int = Field(ge=0)
+    called_ahead: int = Field(ge=0)
+    recent_service_minutes: float = Field(gt=0, allow_inf_nan=False)
+    minutes_since_open: float = Field(ge=0, allow_inf_nan=False)
+
+
 def verify_internal_token(x_internal_token: str = Header(default="")) -> None:
     expected = settings.ai_internal_token.strip()
-    if expected and x_internal_token != expected:
+    if (expected or settings.ai_require_internal_token) and (not expected or not compare_digest(x_internal_token.encode(), expected.encode())):
         raise HTTPException(status_code=401, detail="Akses layanan AI ditolak.")
 
 
@@ -39,6 +51,10 @@ def create_app(
     intent_classifier = classifier or IntentClassifier(settings.model_path)
     rag_retriever = retriever or FaissRagRetriever(settings.knowledge_dir)
     llm_client = llm or LlmClient()
+    queue_path = settings.base_dir / "models" / "queue_wait.joblib"
+    queue_artifact = joblib.load(queue_path) if queue_path.is_file() else None
+    if queue_artifact and queue_artifact["sklearn"] != sklearn.__version__:
+        queue_artifact = None
     orchestrator = ChatOrchestrator(intent_classifier, rag_retriever, llm_client)
 
     app.state.orchestrator = orchestrator
@@ -94,6 +110,16 @@ def create_app(
     )
     async def draft_announcement(req: AnnouncementDraftRequest) -> AnnouncementDraftResponse:
         return await orchestrator.draft_announcement(req)
+
+    @app.post("/api/v1/queue/estimate", dependencies=[Depends(verify_internal_token)], tags=["Queue"])
+    def estimate_queue(req: QueueEstimateRequest) -> dict[str, int]:
+        if not settings.ai_internal_token.strip():
+            raise HTTPException(status_code=401, detail="Token layanan belum dikonfigurasi.")
+        if queue_artifact is None:
+            raise HTTPException(status_code=503, detail="Model antrean belum tersedia.")
+        values = req.model_dump()
+        prediction = queue_artifact["model"].predict([[values[key] for key in queue_artifact["features"]]])[0]
+        return {"estimate_minutes": max(0, int(prediction + 0.5))}
 
     return app
 

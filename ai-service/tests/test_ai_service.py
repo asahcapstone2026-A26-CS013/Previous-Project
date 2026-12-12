@@ -181,3 +181,17 @@ def test_llm_client_supports_both_gemini_and_deepseek(monkeypatch) -> None:
         assert False, "Harusnya melempar HTTPException 503"
     except HTTPException as exc:
         assert exc.status_code == 503
+
+
+def test_queue_estimate_validates_token_and_input(monkeypatch) -> None:
+    monkeypatch.setattr(settings, "ai_internal_token", "fixture-token")
+    client = make_client()
+    path = "/api/v1/queue/estimate"
+    payload = {"waiting_ahead": 10, "called_ahead": 2, "recent_service_minutes": 4, "minutes_since_open": 20}
+    assert client.post(path, json=payload).status_code == 401
+    headers = {"X-Internal-Token": "fixture-token"}
+    assert client.post(path, json={**payload, "waiting_ahead": -1}, headers=headers).status_code == 422
+    result = client.post(path, json=payload, headers=headers)
+    assert result.status_code == 200
+    assert type(result.json()["estimate_minutes"]) is int
+    assert result.json()["estimate_minutes"] >= 0

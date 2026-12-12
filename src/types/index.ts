@@ -97,6 +97,7 @@ export interface Ticket {
   createdAt: string
   position: number
   estimateMinutes: number
+  estimateSource?: 'model' | 'formula'
 }
 
 export interface QueueSession {

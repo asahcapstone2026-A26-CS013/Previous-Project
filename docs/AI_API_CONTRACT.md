@@ -162,3 +162,7 @@ Menghasilkan draf judul dan isi pengumuman jadwal kapal untuk admin (wajib disun
 | `502` | Upstream LLM gagal / kuota habis | API key LLM salah (`401`) atau kuota penuh (`402`/`429`) | `API key asisten tidak valid` / `Kuota layanan AI sedang habis atau penuh.` |
 | `503` | Layanan belum siap / nonaktif | API key belum diisi atau asisten dinonaktifkan | `Asisten belum dikonfigurasi. Admin perlu mengisi API key.` |
 | `504` | Gateway Timeout | Upstream LLM melewati batas waktu (30 detik) | `Layanan AI terlalu lama merespons. Coba lagi.` |
+
+## Prediksi waktu tunggu
+
+`POST /api/v1/queue/estimate` menerima `waiting_ahead` dan `called_ahead` sebagai bilangan bulat nonnegatif, `recent_service_minutes` sebagai angka positif, dan `minutes_since_open` sebagai angka nonnegatif. Respons berisi `estimate_minutes` sebagai bilangan bulat nonnegatif. Token internal wajib. Express memakai batas tunggu 800 ms dan beralih ke estimasi sederhana jika respons gagal atau tidak valid. API tiket mengembalikan `estimateSource` bernilai `model` atau `formula` selama tiket menunggu.

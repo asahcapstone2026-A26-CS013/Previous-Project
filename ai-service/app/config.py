@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     ai_host: str = "0.0.0.0"
     ai_port: int = 8000
     ai_internal_token: str = ""
+    ai_require_internal_token: bool = False
 
     default_llm_provider: str = "gemini"
     default_llm_model: str = "gemini-2.5-flash"

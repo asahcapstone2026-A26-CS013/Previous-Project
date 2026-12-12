@@ -32,7 +32,7 @@ class LlmClient:
         return clean
 
     def resolve_api_key(self, provider: ProviderName, override_key: str) -> str:
-        candidate = (override_key or "").strip()
+        candidate = "" if settings.ai_require_internal_token else (override_key or "").strip()
         if candidate:
             # Cegah API key milik provider lain (mis. AIza... ke DeepSeek atau sk-... ke Gemini)
             if provider == "deepseek" and candidate.startswith("AIza"):

@@ -39,6 +39,13 @@ const INITIAL_FISH = [
  * Mengisi data awal satu kali secara atomik di PostgreSQL.
  */
 export async function seedDatabase(pool: Pool): Promise<boolean> {
+  const demoPasswords = ['DEMO_SUPERADMIN_PASSWORD', 'DEMO_ADMIN_PASSWORD', 'DEMO_CUSTOMER_PASSWORD']
+    .map((key) => process.env[key])
+  if (process.env.NODE_ENV === 'production' &&
+      (demoPasswords.some((password) => !password || password.length < 16 || password.length > 72) ||
+       new Set(demoPasswords).size !== 3 || demoPasswords.some((password) => /^(Superadmin123|Admin12345|Pelanggan123)$/.test(password || '')))) {
+    throw new Error('Siapkan tiga kata sandi demo berbeda, masing-masing 16–72 karakter.')
+  }
   return withTransaction(pool, async function (client) {
     const claim = await client.query(
       `INSERT INTO app_metadata (key, value)
@@ -50,9 +57,9 @@ export async function seedDatabase(pool: Pool): Promise<boolean> {
     if (claim.rowCount === 0) return false
 
     const accounts = [
-      { username: 'superadmin', password: 'Superadmin123', role: 'superadmin', permissions: [] as string[], phone: '' },
-      { username: 'admin', password: 'Admin12345', role: 'admin', permissions: [...PERMISSIONS], phone: '' },
-      { username: 'pelanggan', password: 'Pelanggan123', role: 'user', permissions: [] as string[], phone: '081200000000' },
+      { username: 'superadmin', password: demoPasswords[0] || 'Superadmin123', role: 'superadmin', permissions: [] as string[], phone: '' },
+      { username: 'admin', password: demoPasswords[1] || 'Admin12345', role: 'admin', permissions: [...PERMISSIONS], phone: '' },
+      { username: 'pelanggan', password: demoPasswords[2] || 'Pelanggan123', role: 'user', permissions: [] as string[], phone: '081200000000' },
     ]
 
     for (const acc of accounts) {

@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: kmkl-capstone-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build:server
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: AUTO_SEED
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: AI_SERVICE_URL
+        sync: false
+      - key: AI_SERVICE_TOKEN
+        sync: false
+  - type: web
+    name: kmkl-capstone-ai
+    runtime: docker
+    plan: free
+    rootDir: ai-service
+    healthCheckPath: /health
+    envVars:
+      - key: AI_REQUIRE_INTERNAL_TOKEN
+        value: "true"
+      - key: AI_INTERNAL_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DEEPSEEK_API_KEY
+        sync: false

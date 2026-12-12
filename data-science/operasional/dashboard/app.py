@@ -1,6 +1,7 @@
 """Dasbor operasional KM. Karya Lestari (DATA DUMMY). Tim A26-CS013, jalur Data Science.
 Jalankan dari folder asah-ds:  streamlit run dashboard/app.py
 """
+from io import BytesIO
 from pathlib import Path
 
 import altair as alt
@@ -14,10 +15,66 @@ st.set_page_config(page_title="Dasbor KM. Karya Lestari (dummy)", layout="wide")
 
 
 @st.cache_data
-def muat():
-    L = lambda t: pd.read_csv(D / f"{t}.csv")
-    ikan, pel, stok, sesi, tik, pes, trx, itrx = [L(t) for t in [
-        "jenis_ikan", "pelayaran", "stok_pelayaran", "sesi_antrean", "tiket_antrean", "pesanan", "transaksi", "item_transaksi"]]
+def defaults():
+    return {name: pd.read_csv(D / f"{name}.csv") for name in (
+        "jenis_ikan", "pelayaran", "stok_pelayaran", "sesi_antrean", "tiket_antrean",
+        "pesanan", "transaksi", "item_transaksi",
+    )}
+
+
+def validated_tables(files):
+    tables = defaults()
+    seen = set()
+    for file in files:
+        name = Path(file.name).stem
+        if name not in tables or name in seen:
+            raise ValueError(f"Nama CSV tidak dikenal atau ganda: {file.name}.")
+        if file.size > 5_000_000:
+            raise ValueError(f"{file.name} melebihi batas 5 MB.")
+        original = tables[name]
+        frame = pd.read_csv(BytesIO(file.getvalue()))
+        if set(frame.columns) != set(original.columns) or frame.empty:
+            raise ValueError(f"Kolom atau isi {file.name} tidak sesuai contoh.")
+        for column in frame:
+            expected = original[column]
+            if pd.api.types.is_bool_dtype(expected):
+                flag = frame[column].astype("string").str.lower().map({"true": True, "false": False})
+                if flag.isna().any():
+                    raise ValueError(f"{file.name}.{column} harus berisi true atau false.")
+                frame[column] = flag.astype(bool)
+            elif pd.api.types.is_numeric_dtype(expected):
+                numeric = pd.to_numeric(frame[column], errors="raise")
+                if numeric.isin([float("inf"), float("-inf")]).any():
+                    raise ValueError(f"{file.name}.{column} harus berisi angka terbatas.")
+                if (pd.api.types.is_integer_dtype(expected) and (numeric.dropna() % 1 != 0).any()):
+                    raise ValueError(f"{file.name}.{column} harus berisi bilangan bulat.")
+                frame[column] = numeric
+            else:
+                frame[column] = frame[column].astype("string")
+                if column.startswith(("waktu_", "dibuat_", "dipanggil_", "mulai_", "selesai_", "tiba_", "dibuka_", "ditutup_", "berangkat_")):
+                    pd.to_datetime(frame[column], errors="raise")
+            if expected.notna().all() and frame[column].isna().any():
+                raise ValueError(f"{file.name}.{column} wajib diisi.")
+        if "id" in frame and (frame.id.isna().any() or frame.id.duplicated().any()):
+            raise ValueError(f"{file.name} memiliki ID kosong atau ganda.")
+        tables[name] = frame
+        seen.add(name)
+    for name, column, target in (
+        ("stok_pelayaran", "pelayaran_id", "pelayaran"), ("stok_pelayaran", "jenis_ikan_id", "jenis_ikan"),
+        ("sesi_antrean", "pelayaran_id", "pelayaran"), ("tiket_antrean", "sesi_id", "sesi_antrean"),
+        ("pesanan", "pelayaran_id", "pelayaran"), ("transaksi", "tiket_id", "tiket_antrean"),
+        ("transaksi", "pesanan_id", "pesanan"), ("item_transaksi", "transaksi_id", "transaksi"),
+        ("item_transaksi", "jenis_ikan_id", "jenis_ikan"),
+    ):
+        if not tables[name][column].dropna().isin(tables[target].id).all():
+            raise ValueError(f"{name}.{column} merujuk ke ID yang tidak ada di {target}.")
+    return tables
+
+
+def muat(tables):
+    ikan, pel, stok, sesi, tik, pes, trx, itrx = [tables[t].copy() for t in [
+        "jenis_ikan", "pelayaran", "stok_pelayaran", "sesi_antrean", "tiket_antrean",
+        "pesanan", "transaksi", "item_transaksi"]]
     for c in ["waktu_daftar", "dipanggil_pada", "mulai_dilayani", "selesai_pada"]:
         tik[c] = pd.to_datetime(tik[c])
     trx["dibuat_pada"] = pd.to_datetime(trx.dibuat_pada)
@@ -36,10 +93,23 @@ def muat():
     return pel, stok, tik, pes, trx, it, sorted(nama)
 
 
-pel, stok, tik, pes, trx, it, daftar_ikan = muat()
-
 st.title("Dasbor operasional KM. Karya Lestari")
-st.warning("Semua angka di dasbor ini berasal dari **data dummy** buatan tim, bukan data usaha KM. Karya Lestari.", icon="⚠️")
+st.warning("Data simulasi. Gunakan CSV sintetis tanpa data pribadi.", icon="⚠️")
+with st.sidebar.form("data_simulasi"):
+    files = st.file_uploader("Unggah CSV simulasi", type="csv", accept_multiple_files=True,
+                             help="Gunakan nama dan kolom seperti contoh pada data/hasil_wrangling.")
+    apply = st.form_submit_button("Terapkan CSV")
+    reset = st.form_submit_button("Kembalikan data contoh")
+if reset:
+    st.session_state.pop("dashboard_tables", None)
+elif apply:
+    try:
+        st.session_state["dashboard_tables"] = validated_tables(files)
+        st.sidebar.success("Data simulasi diterapkan.")
+    except (ValueError, UnicodeError) as error:
+        st.sidebar.error(f"CSV ditolak. {error}")
+tables = st.session_state.get("dashboard_tables") or defaults()
+pel, stok, tik, pes, trx, it, daftar_ikan = muat(tables)
 
 # ---- filter (satu baris di atas)
 f1, f2, f3 = st.columns([2, 2, 2])
@@ -123,4 +193,4 @@ if (r.tak_tercatat_kg.abs() > 0.5).any():
 
 with st.expander("Status pre-order"):
     st.dataframe(P.status.value_counts().rename("pesanan"), width="stretch")
-st.caption("Filter jenis ikan hanya mengubah penjualan, transaksi, dan stok; tiket antrean tidak terikat jenis ikan. Sumber: data/hasil_wrangling (keluaran notebook 01). Data dummy, dibuat oleh generate_transaksi_dummy.py.")
+st.caption("Filter jenis ikan hanya mengubah penjualan, transaksi, dan stok; tiket antrean tidak terikat jenis ikan. Sumber: CSV aktif pada sesi ini. Data contoh dibuat oleh generate_transaksi_dummy.py.")

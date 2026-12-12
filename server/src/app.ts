@@ -47,7 +47,7 @@ export function buildApp(pool: Pool, config: ServerConfig) {
   api.use(notificationRoutes(deps, notifier, catalog, config.aiServiceUrl, config.aiServiceToken))
   api.use(catalogRoutes(deps, catalog))
   api.use(businessRoutes(deps))
-  api.use(queueRoutes(deps, queue))
+  api.use(queueRoutes(deps, queue, config.aiServiceUrl, config.aiServiceToken))
   api.use(salesRoutes(deps, sales))
   api.use(orderRoutes(deps, orders))
   api.use(assistantRoutes(deps, catalog, queue, config.aiServiceUrl, config.aiServiceToken))

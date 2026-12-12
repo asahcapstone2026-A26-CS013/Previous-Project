@@ -23,11 +23,13 @@ Diimplementasikan secara deterministik dan *reproducible* di [`app/intent/prepro
 1. Lowercasing dan pemangkasan spasi berlebih.
 2. Penghapusan URL (`http://...`, `https://...`, `www....`) dan tanda baca non-alfanumerik.
 3. Normalisasi singkatan & bahasa sehari-hari UMKM Indonesia (`brp` → `berapa`, `hrg` → `harga`, `yg` → `yang`, `gak/ga/gk` → `tidak`, `antri` → `antre`, `po/pre-order` → `preorder`, `nyampe/sampe` → `tiba`, `gmn` → `bagaimana`, `min` → `admin`, dll.).
-4. Ekstraksi fitur gabungan **Word n-gram (1–2)** + **Character n-gram (`char_wb`, 3–5)** via `FeatureUnion(TfidfVectorizer)` pada data latih saja (split stratified 80/20 sebelum fitting untuk mencegah *data leakage*).
+4. Ekstraksi fitur gabungan **Word n-gram (1–2)** + **Character n-gram (`char_wb`, 3–5)** via `FeatureUnion(TfidfVectorizer)` pada data latih saja (pemisahan data sebelum fitting untuk mencegah *data leakage*).
 
 ---
 
-## 3. Penanganan Ketidakseimbangan Kelas & Perbandingan Model
+## 3. Evaluasi model intent
+
+### Eksperimen bootstrap awal, 36 pesan uji
 
 Distribusi kelas pada `data/intent_bootstrap.csv` (178 sampel):
 - `antrean_pemesanan`: 40
@@ -45,9 +47,21 @@ Penanganan ketidakseimbangan & optimasi dilakukan dengan `class_weight="balanced
 | **TF-IDF (Word+Char) + LogisticRegression (balanced)** | **0.8056** | **0.8050** | `{'clf__C': 1.0, 'features__word__ngram_range': (1, 2)}` |
 | TF-IDF (Word+Char) + LinearSVC (balanced) | 0.7778 | 0.7769 | `{'clf__C': 1.0, 'features__word__ngram_range': (1, 2)}` |
 
-**Alasan Pemilihan Model Terbaik**: `TF-IDF (Word+Char) + LogisticRegression (balanced)` dipilih dan disimpan ke `models/intent_classifier.joblib` karena memperoleh **Accuracy (0.8056)** dan **F1-Score Macro (0.8050)** tertinggi serta menyediakan probabilitas terkalibrasi (`predict_proba`) untuk skor keyakinan (*confidence*).
+**Alasan Pemilihan Model Terbaik**: `TF-IDF (Word+Char) + LogisticRegression (balanced)` dipilih dan disimpan ke `models/intent_classifier.joblib` karena memperoleh **Accuracy (0.8056)** dan **F1-Score Macro (0.8050)** tertinggi serta menyediakan estimasi probabilitas (`predict_proba`) untuk skor keyakinan (*confidence*).
 
 ---
+
+### Evaluasi terbaru, 104 pesan uji simulasi
+
+Data berasal dari [dataset intent tim Data Science](../data-science/intent-dataset/README.md). CV kandidat memakai grup template pada 415 pesan latih. Hold-out berisi 104 pesan, tanpa irisan template maupun teks ternormalisasi dengan split latih.
+
+| Model | Accuracy | F1 macro | Recall keluhan |
+| --- | ---: | ---: | ---: |
+| Runtime Logistic Regression dengan normalisasi terbaru | 0,6635 | 0,6384 | 0,95 |
+| Kandidat Logistic Regression dari split tim DS | 0,6731 | 0,6505 | 0,45 |
+| Kandidat LinearSVC dari split tim DS | 0,6827 | 0,6568 | — |
+
+Runtime dipertahankan karena recall keluhannya lebih tinggi dan kontrak API membutuhkan skor probabilitas. Target internal F1 macro 0,80 masih terbuka. Seluruh skor berasal dari data simulasi. Bagian bootstrap merekam eksperimen awal, dengan sampel uji berbeda.
 
 ## 4. Arsitektur RAG & Routing Berbasis Intent
 

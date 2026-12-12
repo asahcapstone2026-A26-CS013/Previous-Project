@@ -201,7 +201,7 @@ async function callDirectLlm(
   deadline: number,
 ): Promise<string | null> {
   const provider = resolveProviderFromModel(settings.model)
-  const rawKey = (settings.apiKey || '').trim()
+  const rawKey = (process.env.NODE_ENV === 'production' ? '' : settings.apiKey).trim()
   const key =
     provider === 'deepseek'
       ? (rawKey && !rawKey.startsWith('AIza') ? rawKey : (process.env.DEEPSEEK_API_KEY || '').trim())
