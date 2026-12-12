@@ -39,10 +39,11 @@ def test_health_endpoint() -> None:
 
 def test_intent_predict_normalizes_slang() -> None:
     client = make_client()
-    res = client.post("/api/v1/intent/predict", json={"message": "brp hrg ikan tongkol skrg?"})
+    res = client.post("/api/v1/intent/predict", json={"message": "tlong sy mau tahu brp hrg ikan tongkol skrg?"})
     assert res.status_code == 200
     body = res.json()
     assert body["intent"] == "produk_harga"
+    assert "tolong saya" in body["normalized_text"]
     assert "berapa harga ikan tongkol sekarang" in body["normalized_text"]
     assert body["confidence"] > 0
 

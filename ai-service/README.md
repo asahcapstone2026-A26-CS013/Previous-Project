@@ -97,9 +97,12 @@ Dijalankan melalui `uv run python scripts/eval_ood.py` (skor terukur: **11/12** 
 ```powershell
 cd ai-service
 uv sync --python 3.12
-uv run python scripts/train_intent.py --data data/intent_bootstrap.csv
 uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
+
+Jalankan audit pembagian data dengan `uv run --locked python -m scripts.audit`. Untuk evaluasi tanpa mengganti model runtime, gunakan `uv run --locked python -m scripts.train_intent --train data/intent_train.csv --test data/intent_test.csv --report-dir ../temp-intent-eval --no-save`.
+
+Laporan dalam `reports/` merekam hasil eksperimen pelatihan. Layanan memuat model runtime dari `models/intent_classifier.joblib`.
 
 - **Swagger UI (OpenAPI)**: `http://localhost:8000/docs`
 - **Kontrak API Lengkap**: lihat [`../docs/AI_API_CONTRACT.md`](../docs/AI_API_CONTRACT.md)

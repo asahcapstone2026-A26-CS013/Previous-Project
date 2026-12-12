@@ -20,7 +20,7 @@ export function useAction() {
         if (successMessage) toast.success(successMessage)
         return { ok: true, value }
       } catch (failure) {
-        const message = (failure as Error).message || 'Terjadi kesalahan.'
+        const message = (failure instanceof Error && failure.message) || 'Terjadi kesalahan.'
         toast.error(message)
         return { ok: false, error: message }
       } finally {

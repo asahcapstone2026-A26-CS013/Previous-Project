@@ -198,6 +198,7 @@ async function callDirectLlm(
   systemPrompt: string,
   history: ChatRecord[],
   userMessage: string,
+  deadline: number,
 ): Promise<string | null> {
   const provider = resolveProviderFromModel(settings.model)
   const rawKey = (settings.apiKey || '').trim()
@@ -205,11 +206,12 @@ async function callDirectLlm(
     provider === 'deepseek'
       ? (rawKey && !rawKey.startsWith('AIza') ? rawKey : (process.env.DEEPSEEK_API_KEY || '').trim())
       : (rawKey && !rawKey.startsWith('sk-') ? rawKey : (process.env.GEMINI_API_KEY || '').trim())
-  if (!key) return null
+  const timeoutMs = Math.min(15_000, Math.floor(deadline - performance.now()))
+  if (!key || timeoutMs <= 0) return null
 
   const recent = history.slice(-8).map((m) => ({ role: m.role, content: m.content }))
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 25_000)
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
 
   try {
     if (provider === 'gemini') {
@@ -287,6 +289,7 @@ async function fallbackChatReply(
   history: ChatRecord[],
   liveContext: LiveContext,
   settings: AssistantSettings,
+  deadline: number,
 ): Promise<{
   reply: string
   intent: Intent
@@ -318,7 +321,7 @@ async function fallbackChatReply(
     formatLiveContextSummary(liveContext),
   ].join('\n\n')
 
-  const llmReply = await callDirectLlm(settings, systemPrompt, history, message)
+  const llmReply = await callDirectLlm(settings, systemPrompt, history, message, deadline)
   const reply = llmReply || buildDeterministicFallbackReply(intent, liveContext)
   const isComplaint = route === 'escalate'
 
@@ -338,9 +341,11 @@ export async function callAiService<T>(
   aiServiceToken: string,
   path: string,
   body: unknown,
+  timeoutMs = 35_000,
 ): Promise<T> {
+  if (timeoutMs <= 0) throw new HttpError(504, 'Layanan AI terlalu lama merespons. Coba lagi.')
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 35_000)
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
   try {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
     if (aiServiceToken) headers['X-Internal-Token'] = aiServiceToken
@@ -353,6 +358,7 @@ export async function callAiService<T>(
     })
 
     const data = (await response.json().catch(() => ({}))) as Record<string, unknown>
+    controller.signal.throwIfAborted()
     if (!response.ok) {
       const msg = typeof data.message === 'string' && data.message ? data.message : 'Layanan AI sedang bermasalah. Coba lagi nanti.'
       throw new HttpError(response.status >= 400 && response.status < 600 ? response.status : 502, msg)
@@ -441,6 +447,7 @@ export function assistantRoutes(
   })
 
   router.post('/assistant/chat', guards.authenticated(), async (req, res) => {
+    const deadline = performance.now() + 50_000
     const input = validate(req.body, { message: text('Pesan', { min: 1, max: 500 }) })
     if (!/[\p{L}\p{N}]/u.test(input.message)) throw badRequest('Tulis pertanyaan dengan huruf atau angka.')
 
@@ -477,12 +484,12 @@ export function assistantRoutes(
           api_key: settings.apiKey,
           thinking: settings.thinking,
         },
-      })
+      }, Math.min(35_000, Math.floor(deadline - performance.now())))
     } catch (error) {
       if (!(error instanceof HttpError) || (error.status !== 502 && error.status !== 504)) {
         throw error
       }
-      aiResponse = await fallbackChatReply(input.message, past, liveContext, settings)
+      aiResponse = await fallbackChatReply(input.message, past, liveContext, settings, deadline)
     }
 
     if (aiResponse.escalate_to_admin) {
